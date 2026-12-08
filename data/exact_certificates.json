@@ -1,0 +1,96 @@
+{
+  "record_id": "ARR-2026-2FKPJ10YES8A0TWE",
+  "version": "v2",
+  "su2_and_fierz": {
+    "casimir_fundamental": "-3/4",
+    "fierz_split_coeffs": [
+      "-1/2",
+      "1/4"
+    ],
+    "fierz_merge_coeffs": [
+      "-1/2",
+      "1/4"
+    ]
+  },
+  "subgroups_and_counterexample": {
+    "subgroup_law_verified": true,
+    "global_ode_verified": true,
+    "non_subgroup_phi": "t + t^2",
+    "non_subgroup_samples": {
+      "0": {
+        "phi_prime": "1",
+        "autonomous_defect_factor": "0"
+      },
+      "1/4": {
+        "phi_prime": "3/2",
+        "autonomous_defect_factor": "1/2"
+      },
+      "1/2": {
+        "phi_prime": "2",
+        "autonomous_defect_factor": "1"
+      },
+      "1": {
+        "phi_prime": "3",
+        "autonomous_defect_factor": "2"
+      },
+      "2": {
+        "phi_prime": "5",
+        "autonomous_defect_factor": "4"
+      }
+    }
+  },
+  "vector_fields_and_casimir": {
+    "tangency_all_6": true,
+    "commuting_LR_pairs": 9,
+    "casimir_chebyshev_eigenvalues": {
+      "n=0 (j=0)": "0",
+      "n=1 (j=1/2)": "-3/4",
+      "n=2 (j=1)": "-2",
+      "n=3 (j=3/2)": "-15/4",
+      "n=4 (j=2)": "-6",
+      "n=5 (j=5/2)": "-35/4",
+      "n=6 (j=3)": "-12",
+      "n=7 (j=7/2)": "-63/4",
+      "n=8 (j=4)": "-20",
+      "n=9 (j=9/2)": "-99/4",
+      "n=10 (j=5)": "-30"
+    }
+  },
+  "polynomial_haar_and_witnesses": {
+    "checked_monomials_deg_le_6": 210,
+    "moments": {
+      "1": "1",
+      "x0^2": "1/4",
+      "x0^4": "1/8",
+      "x0^2 x1^2": "1/24",
+      "x0^6": "5/64",
+      "x0^4 x1^2": "1/64",
+      "x0^2 x1^2 x2^2": "1/192",
+      "x0^8": "7/128"
+    },
+    "peter_weyl_orthogonality_max_n": 6,
+    "order_sensitivity_witness": {
+      "rho": "x0*x3",
+      "f": "x0^2",
+      "I_rho_X1_X2_f": "1/48",
+      "I_rho_X2_X1_f": "-1/48",
+      "commutator_gap": "1/24"
+    },
+    "all_four_side_transfers": {
+      "L1_L2": "-1/24",
+      "L1_R2": "-1/24",
+      "R1_L2": "0",
+      "R1_R2": "0"
+    },
+    "two_edge_crossing_witness": {
+      "axis_contributions": [
+        "-1/16",
+        "-1/16",
+        "-1/16"
+      ],
+      "I_rho_TrU1TrU2": "2/3",
+      "I_rho_TrU1U2": "7/12",
+      "transfer_value": "-3/16"
+    }
+  }
+}

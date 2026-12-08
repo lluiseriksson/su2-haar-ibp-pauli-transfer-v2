@@ -1,0 +1,686 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.45cm,left=2.65cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\emergencystretch=2.5em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\IH}{\mathcal{I}_H}
+\newcommand{\XL}{X^{L}}
+\newcommand{\XR}{X^{R}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{\textbf{Machine-Checked Haar Integration by Parts on Finite $\mathrm{SU}(2)$ Edge Spaces: One-Parameter Pauli Subgroups, Exact Polynomial Haar Algebra, Casimir Spectrum, and Ordered Two-Generator Transfer}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, Östersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{\small AIRR.SCIENCE Record \texttt{ARR-2026-2FKPJ10YES8A0TWE} (v2) \quad$\cdot$\quad 8 December 2026\\
+\small Public MIT archive: \url{https://github.com/lluiseriksson/su2-haar-ibp-pauli-transfer-v2}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Rigorous local proofs of the two-dimensional Makeenko--Migdal loop equation reduce area differentiation of Wilson-loop expectations to finite-dimensional integration by parts on edge holonomy spaces $\SU(2)^E$. This version-2 manuscript substantially upgrades and completes the analytic and formally verified transfer layer of \texttt{ARR-2026-2FKPJ10YES8A0TWE}. First, we prove an almost-everywhere dominated Bochner integration-by-parts theorem for measure-preserving flows on finite measure spaces, distinguishing bilinear pairing skew-symmetry from Hermitian adjointness, establishing ordered two-generator transfer without assuming commutation, and deriving the exact commutator transfer defect $\int (D_2 D_1 \rho - D_1 D_2 \rho)f\,d\mu = \int \rho [D_1, D_2] f\,d\mu$. Second, resolving a structural gap identified in v1, we prove both the exact one-parameter subgroup law $\gamma_a(u+v) = \gamma_a(u)\gamma_a(v)$ and the global matrix ODE $\gamma_a'(t) = \gamma_a(t) A_a = A_a \gamma_a(t)$ ($A_a = i\sigma_a/2$) for all $t \in \R$, and construct an explicit non-subgroup counterexample $\tilde\gamma_X(t) = \gamma_X(t+t^2)$ showing that matching $\tilde\gamma_X(0)=I_2$ and $\tilde\gamma_X'(0)=A_1$ fails the autonomous flow derivative law by the exact multiplicative defect $(1+2t)$ at every $t \neq 0$. Third, we disambiguate left-invariant generators $\XL_a$ (from right multiplication $U \mapsto U\gamma_a(t)$, obeying $[\XL_a,\XL_b] = -\varepsilon_{abc}\XL_c$) from right-invariant generators $\XR_a$ (from left multiplication $U \mapsto \gamma_a(t)U$, obeying $[\XR_a,\XR_b] = +\varepsilon_{abc}\XR_c$) and prove $[\XL_a, \XR_b]=0$, the exact Casimir equality $\Delta_{\SU(2)} = \sum_a (\XL_a)^2 = \sum_a (\XR_a)^2 = \frac{1}{4}(r^2\Delta_{\R^4} - E(E+2))$, and the universal Chebyshev character eigenvalue law $\Delta_{\SU(2)} U_n(x_0) = -\frac{n(n+2)}{4} U_n(x_0)$ for every spin $j=n/2 \in \frac{1}{2}\N$. Fourth, we prove that normalized product-group Haar measure $\mu_H^E$ coincides with the finite product measure $\bigotimes_{e\in E}\mu_H$, discharge dominated-flow majorants automatically for all $C^1(\SU(2)^E)$ observables (with explicit degree-$d$ bound $|\XL_{e,a} M| \le d/2$), and construct the exact rational $S^3$ polynomial Haar functional $\IH$, proving universal monomial annihilation for all $(a,b,c,d)\in\N^4$, universal polynomial IBP, and all-four-sides $(L,L), (R,R), (L,R), (R,L)$ two-generator transfer. Fifth, combining exact $\su(2)$ Fierz splitting and merging identities with two-generator transfer yields concrete machine-checked witnesses: a non-commuting order-sensitivity witness ($\pm 1/48$, commutator gap $1/24$), Peter--Weyl character orthogonality, and a concrete two-edge figure-eight crossing transfer evaluating identically to $-3/16$. All 36 algebraic and discrete theorems are machine-checked in a public standalone zero-Mathlib Lean 4.36.0 library (\texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{native\_decide}) paired with an AST-audited zero-float Python/SymPy suite (10/10 \texttt{pytest -W error}). Full continuum 2D Makeenko--Migdal assembly across arbitrary cellulations remains outside the scope of this single layer and connects cleanly to canonical companion records.
+\end{abstract}
+
+\section{Introduction, Problem Context, and Revisions from Version 1}\label{sec:intro}
+
+In the rigorous finite-dimensional proofs of the two-dimensional Makeenko--Migdal equation~\cite{MakeenkoMigdal1979} developed by Driver, Hall, and Kemp on the plane~\cite{DriverHallKemp2017} and by Driver, Gabriel, Hall, and Kemp on compact surfaces~\cite{DriverGabrielHallKemp2017} (see also~\cite{Levy2003,Driver2019,ShenSmithZhu2024}), the expectation of a Wilson-loop observable $f(U)$ on a finite embedded graph with oriented edge set $E$ is written against a heat-kernel density $\rho(U)$ with respect to normalized Haar measure $\mu_H^E$ on $G^E$. At a simple crossing with four adjacent faces of areas $t_1, t_2, t_3, t_4$, the alternating area derivative $(\partial_{t_1} - \partial_{t_2} + \partial_{t_3} - \partial_{t_4})$ is transformed into a sum of mixed invariant derivatives acting on $\rho$, and Haar integration by parts transfers those derivatives onto the Wilson observable $f$, where the Lie-algebra Fierz contraction produces the topological loop splitting or merging term.
+
+Version~1 of this record (\url{https://airr.science/papers/ARR-2026-2FKPJ10YES8A0TWE/}) isolated an abstract Mathlib-backed integration-by-parts prototype for measure-preserving flows together with entrywise $t=0$ tangents for three trigonometric curves in $\SU(2)$. Independent audit of v1 identified six genuine technical and reproducibility gaps:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \emph{Unbridged $t=0$ versus $|t|<\varepsilon$ subgroup gap:} v1 asserted that omitting the flow law $T_{s+t} = T_s \circ T_t$ avoided requiring a one-parameter subgroup law, and verified $\gamma_a'(0) = i\sigma_a/2$ only at $t=0$. As we prove explicitly in Section~\ref{sec:subgroups}, a non-subgroup reparametrization such as $\tilde\gamma_X(t) = \gamma_X(t+t^2)$ satisfies $\tilde\gamma_X(0) = I_2$, $\tilde\gamma_X'(0) = A_1$, and Haar invariance, yet fails the autonomous derivative hypothesis $\frac{d}{ds}\big|_{s=t} f(T_s x) = (Df)(T_t x)$ at every $t \neq 0$ by the exact factor $(1+2t)$.
+  \item \emph{No concrete observable instantiation or smoothness-to-majorant discharge:} v1 never instantiated its bounded dominated-flow interface on any concrete function on $\SU(2)^E$ and supplied no quantitative bounds from compactness or polynomial degree.
+  \item \emph{Missing product-Haar factorization:} v1 invoked compact-group Haar invariance on $\SU(2)^E$ without proving that normalized Haar measure $\mu_H^E$ coincides with the product measure $\bigotimes_{e \in E} \mu_H$ required by factorized heat-kernel densities.
+  \item \emph{Blurred left/right invariance terminology and right-right restriction:} right multiplication $U \mapsto U\gamma_a(t)$ generates \emph{left-invariant} vector fields $\XL_a$ (satisfying $[\XL_a,\XL_b] = -\varepsilon_{abc}\XL_c$), whereas left multiplication $U \mapsto \gamma_a(t)U$ generates \emph{right-invariant} vector fields $\XR_a$ (satisfying $[\XR_a,\XR_b] = +\varepsilon_{abc}\XR_c$). Moreover, arbitrary crossing orientations require all four transfer combinations $(L,L)$, $(R,R)$, $(L,R)$, and $(R,L)$.
+  \item \emph{No Casimir/Laplace--Beltrami or Fierz crossing bridge:} v1 left the connection between Pauli generators, the $\SU(2)$ Casimir Laplacian on Chebyshev characters, and concrete $\SU(2)^2$ Fierz crossing contractions entirely unproved.
+  \item \emph{Unpublished source archive and elided Lean signatures:} v1 did not host a public repository, elided full Lean types, and included \texttt{lake update} in its reproduction instructions.
+\end{enumerate}
+
+Version~2 resolves all six deficiencies completely. We pair complete, self-contained analytic proofs (Bochner integration under a.e.\ dominated differentiation, product-Haar = $\bigotimes_{e\in E}\mu_H$ uniqueness, and $C^1$-to-majorant compactness discharge) with a public, standalone, zero-Mathlib Lean 4.36.0 formalization (\texttt{SU2HaarIBP.lean}, 36 audited theorems, \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{native\_decide}) and an AST-audited zero-float Python/SymPy verification suite (10/10 \texttt{pytest -W error}). Table~\ref{tab:boundary} states the exact verification boundary transparently.
+
+\begin{table}[t]
+\centering
+\caption{Claim ledger and exact formalization boundary for \texttt{ARR-2026-2FKPJ10YES8A0TWE} (v2). ``Lean 4.36.0'' denotes standalone zero-Mathlib machine-checked theorems in \texttt{lean/SU2HaarIBP.lean} audited by \texttt{lean/AuditAxioms.lean}; ``SymPy/Pytest'' denotes AST zero-float exact rational checks in \texttt{src/exact\_verify.py} and \texttt{tests/test\_su2\_haar\_exact.py}.}
+\label{tab:boundary}
+\small
+\begin{tabular}{@{}p{5.5cm}p{2.9cm}p{5.8cm}@{}}
+\toprule
+\textbf{Mathematical Statement / Layer} & \textbf{Verification Mode} & \textbf{Location / Status} \\
+\midrule
+A.e.\ dominated Bochner flow IBP on finite $(A,\mu)$ & Prose proof & Thms.~\ref{thm:bochner-zero}--\ref{thm:bochner-ibp} (Sec.~\ref{sec:abstract}) \\
+Abstract bilinear IBP, 2-gen transfer, commutator defect, Casimir Dirichlet identity & Lean 4.36.0 (Thms.~1--5) & \texttt{abstract\_*} (Sec.~\ref{sec:abstract}) \\
+$\SU(2)\cong S^3$ parametrization, anti-quaternion product, Pauli brackets, Fierz split/merge & Lean 4.36.0 (Thms.~6--12) \& SymPy & \texttt{su2\_*}, \texttt{pauli\_*}, \texttt{fierz\_*} (Sec.~\ref{sec:su2}) \\
+One-parameter subgroups $\gamma_a(u+v)=\gamma_a(u)\gamma_a(v)$, global ODE $\gamma_a'=\gamma_a A_a$, non-subgroup $(1+2t)$ defect & Lean 4.36.0 (Thms.~13--17) \& SymPy & \texttt{pauli\_curves\_*}, \texttt{non\_subgroup\_*} (Sec.~\ref{sec:subgroups}) \\
+$\XL_a, \XR_a$ tangency, Lie brackets, $[\XL_a,\XR_b]=0$, Casimir equality, universal Chebyshev spectrum $\forall n\in\N$ & Lean 4.36.0 (Thms.~18--24) \& SymPy & \texttt{left\_*}, \texttt{right\_*}, \texttt{casimir\_*}, \texttt{chebyshev\_*} (Sec.~\ref{sec:vf-casimir}) \\
+Product Haar $\mu_H^E = \bigotimes_{e\in E}\mu_H$ \& $C^1(\SU(2)^E)$ compactness majorant discharge & Prose proof & Thms.~\ref{thm:product-haar}--\ref{thm:c1-discharge} (Sec.~\ref{sec:product-haar}) \\
+Universal $S^3$ polynomial Haar functional $\IH$, $\forall(a,b,c,d)\in\N^4$ annihilation, all-sides polynomial IBP & Lean 4.36.0 (Thms.~25--30) \& SymPy & \texttt{haar\_mono\_*}, \texttt{haar\_poly\_*} (Sec.~\ref{sec:poly-haar}) \\
+Degree-$d$ sup-norm bound $d/2$, order witness ($\pm 1/48$, gap $1/24$), Peter--Weyl, 2-edge crossing transfer ($-3/16$) & Lean 4.36.0 (Thms.~31--36) \& SymPy & \texttt{monomial\_*}, \texttt{order\_*}, \texttt{two\_edge\_*} (Secs.~\ref{sec:product-haar}, \ref{sec:witnesses}) \\
+Four-face heat-density identity \& extended gauge invariance at a crossing & Companion AIRR records & Refs.~\cite{Eriksson2026Weyl,Eriksson2026HeatKernel,Eriksson2026TraceSkein,Eriksson2026ExtGauge,Eriksson2026CompFlow,Eriksson2026WardSingleTrace} \\
+Full continuum 2D Makeenko--Migdal assembly & External / open & Not claimed in this record \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dominated Measure-Preserving Flow IBP and Abstract Bilinear Algebra}\label{sec:abstract}
+
+Let $(A, \mathcal{F}, \mu)$ be a finite measure space ($\mu(A) < \infty$) and let $T : \R \times A \to A$, written $T_t(x) := T(t, x)$, be a family of measurable maps satisfying
+\begin{equation}\label{eq:mp}
+  (T_t)_*\mu = \mu \quad (\forall\, t \in \R), \qquad T_0 = \mathrm{id}_A.
+\end{equation}
+To address the observation from v1 review that pointwise hypotheses on \emph{every} $x \in A$ are needlessly rigid for observables defined modulo $\mu$-null sets, we formulate the analytic Bochner theorem under $\mu$-almost-everywhere hypotheses.
+
+\begin{theorem}[A.e.\ dominated generator integral vanishes]\label{thm:bochner-zero}
+Assume~\eqref{eq:mp}. Let $f, D : A \to \C$ be Bochner $\mu$-integrable (equivalently, strongly measurable with $\int_A \|f\|\,d\mu < \infty$ and $\int_A \|D\|\,d\mu < \infty$). Suppose there exist $\varepsilon > 0$, a $\mu$-null measurable set $N \subset A$, and a $\mu$-integrable majorant $b : A \to [0,\infty)$ such that for every $x \in A \setminus N$ and every $t \in (-\varepsilon, \varepsilon)$:
+\begin{equation}\label{eq:ae-deriv}
+  \left.\frac{d}{ds}\right|_{s=t} f(T_s x) = D(T_t x), \qquad \|D(T_t x)\| \le b(x).
+\end{equation}
+Then
+\begin{equation}\label{eq:zero-int}
+  \int_A D(x)\,d\mu(x) = 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $F(t,x) := f(T_t x)$ for $(t,x) \in (-\varepsilon, \varepsilon) \times A$. Because $(T_t)_*\mu = \mu$, each slice $x \mapsto F(t,x)$ is $\mu$-integrable and satisfies the pushforward invariance identity
+\begin{equation}\label{eq:const-int}
+  \Phi(t) := \int_A F(t,x)\,d\mu(x) = \int_A f(x)\,d\bigl((T_t)_*\mu\bigr)(x) = \int_A f(x)\,d\mu(x) = \Phi(0).
+\end{equation}
+Hence $\Phi$ is constant on $(-\varepsilon,\varepsilon)$, so $\Phi'(0) = 0$. On the other hand, for every $x \in A \setminus N$ and every nonzero $h \in (-\varepsilon, \varepsilon)$, the mean-value inequality for Banach-valued differentiable functions applied to $s \mapsto F(s,x)$ on the segment between $0$ and $h$ together with~\eqref{eq:ae-deriv} yields
+\[
+  \left\|\frac{F(h,x) - F(0,x)}{h}\right\| \le \sup_{|t| \le |h|} \|D(T_t x)\| \le b(x).
+\]
+Since $\mu(N)=0$, $\lim_{h \to 0} \frac{F(h,x) - F(0,x)}{h} = D(T_0 x) = D(x)$ for $\mu$-a.e.\ $x \in A$, and the difference quotients are dominated uniformly by the integrable function $b \in L^1(\mu)$. By the dominated convergence theorem for Bochner integrals, $\Phi$ is differentiable at $t=0$ with
+\[
+  \Phi'(0) = \int_A \lim_{h \to 0} \frac{F(h,x) - F(0,x)}{h}\,d\mu(x) = \int_A D(x)\,d\mu(x).
+\]
+Combining $\Phi'(0) = 0$ with the above display gives~\eqref{eq:zero-int}.
+\end{proof}
+
+\begin{definition}[Bounded dominated flow pair]\label{def:dfp}
+Given $(A,\mu)$ finite and $T$ satisfying~\eqref{eq:mp}, a quadruple $(f, g, Df, Dg)$ of strongly measurable functions $A \to \C$ belongs to $\mathcal{D}(\mu, T)$ if there exist $\varepsilon > 0$, a $\mu$-null set $N$, and constants $B_f, B_g, B_{Df}, B_{Dg} \ge 0$ such that for every $x \in A \setminus N$ and $|t| < \varepsilon$:
+\begin{gather*}
+  \|f(T_t x)\| \le B_f, \qquad \|g(T_t x)\| \le B_g, \qquad \|(Df)(T_t x)\| \le B_{Df}, \qquad \|(Dg)(T_t x)\| \le B_{Dg}, \\
+  \left.\frac{d}{ds}\right|_{s=t} f(T_s x) = (Df)(T_t x), \qquad \left.\frac{d}{ds}\right|_{s=t} g(T_s x) = (Dg)(T_t x).
+\end{gather*}
+\end{definition}
+
+\begin{theorem}[Dominated bilinear integration by parts]\label{thm:bochner-ibp}
+If $(f, g, Df, Dg) \in \mathcal{D}(\mu, T)$ on a finite measure space $(A,\mu)$, then $(Df)g$ and $f(Dg)$ are $\mu$-integrable and
+\begin{equation}\label{eq:ibp}
+  \int_A (Df)(x)\,g(x)\,d\mu(x) = -\int_A f(x)\,(Dg)(x)\,d\mu(x).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $\mu(A) < \infty$, the uniform bounds at $t=0$ give $\|(Df)g\| \le B_{Df} B_g$ and $\|f(Dg)\| \le B_f B_{Dg}$ on $A\setminus N$, proving Bochner integrability of $fg$, $(Df)g$, and $f(Dg)$. For $x \in A\setminus N$ and $|t|<\varepsilon$, the product rule gives $\frac{d}{ds}\big|_{s=t} (fg)(T_s x) = ((Df)g + f(Dg))(T_t x)$, with constant integrable majorant $b(x) \equiv B_{Df} B_g + B_f B_{Dg}$. Applying Theorem~\ref{thm:bochner-zero} to $fg$ yields $\int_A ((Df)g + f(Dg))\,d\mu = 0$; splitting the integral gives~\eqref{eq:ibp}.
+\end{proof}
+
+\begin{remark}[Bilinear pairing versus Hermitian adjointness]
+Equation~\eqref{eq:ibp} asserts skew-symmetry of $D$ for the \emph{bilinear} pairing $B(f,g) = \int_A fg\,d\mu$, not for the sesquilinear $L^2$ inner product $\langle f, g\rangle = \int_A f \bar g\,d\mu$. When $D$ is a real vector field (mapping real-valued functions to real-valued functions, as is the case for $\XL_a$ and $\XR_a$ below), $\overline{Dg} = D\bar g$, so $D$ is also formally skew-adjoint on $L^2(\mu)$, whereas $i D$ is formally symmetric.
+\end{remark}
+
+At the purely algebraic level (machine-checked in Layer~1 of \texttt{SU2HaarIBP.lean}, Theorems~1--5), let $A$ be any commutative ring equipped with an additive functional $I : A \to A$ and derivations $D_1, D_2, \dots : A \to A$ satisfying $I(D_k x) = 0$ for all $x \in A$.
+
+\begin{proposition}[Ordered two-generator transfer, commutator defect, and Dirichlet identity]\label{prop:abstract-algebra}
+For any zero-integral derivations $D_1, D_2, D_3$ on $(A, I)$ (without assuming $[D_1, D_2] = 0$) and all $\rho, f \in A$:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item \emph{Skew-symmetry (Lean Thm.~1):} $I((D_1 f) g) = -I(f (D_1 g))$.
+  \item \emph{Ordered two-generator transfer (Lean Thm.~2):} $I((D_1 D_2 \rho) f) = I(\rho (D_2 D_1 f))$.
+  \item \emph{Exact commutator transfer defect (Lean Thm.~3):}
+  \begin{equation}\label{eq:comm-defect}
+    I((D_2 D_1 \rho) f) - I((D_1 D_2 \rho) f) = I\bigl(\rho\,[D_1, D_2] f\bigr), \qquad [D_1, D_2] := D_1 D_2 - D_2 D_1.
+  \end{equation}
+  \item \emph{Three-axis finite-sum transfer (Lean Thm.~4):} for pairs $(L_a, R_a)_{a=1}^3$,
+  \[
+    I\Bigl(\sum_{a=1}^3 (L_a R_a \rho) f\Bigr) = I\Bigl(\rho \sum_{a=1}^3 R_a L_a f\Bigr).
+  \]
+  \item \emph{Casimir symmetry and Dirichlet energy identity (Lean Thm.~5):} for $\Delta := D_1^2 + D_2^2 + D_3^2$,
+  \begin{equation}\label{eq:dirichlet}
+    I((\Delta \rho) f) = I(\rho (\Delta f)), \qquad I((\Delta f) f) = -\sum_{a=1}^3 I\bigl((D_a f)^2\bigr).
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) follows from $0 = I(D_1(fg)) = I((D_1 f)g) + I(f(D_1 g))$. Applying (i) twice gives $I((D_1 D_2 \rho)f) = -I((D_2 \rho)(D_1 f)) = +I(\rho (D_2 D_1 f))$, proving (ii) with the two minus signs cancelling and the operator order reversing automatically. Subtracting (ii) for $(D_1, D_2)$ from (ii) for $(D_2, D_1)$ gives (iii). Linearity of $I$ yields (iv) and the first half of (v); applying (i) once to each term $I((D_a^2 f) f) = -I((D_a f)^2)$ yields~\eqref{eq:dirichlet}.
+\end{proof}
+
+\section{Concrete \texorpdfstring{$\mathrm{SU}(2) \cong S^3$}{SU(2) = S3} Parametrization, Anti-Quaternions, and Fierz Laws}\label{sec:su2}
+
+For any commutative ring $R$ with complexification $R[i]$, parametrize $2 \times 2$ matrices by $x = (x_0, x_1, x_2, x_3) \in R^4$ via
+\begin{equation}\label{eq:su2-param}
+  U(x_0, x_1, x_2, x_3) := x_0 I_2 + i(x_1 \sigma_1 + x_2 \sigma_2 + x_3 \sigma_3) =
+  \begin{pmatrix} x_0 + i x_3 & x_2 + i x_1 \\ -x_2 + i x_1 & x_0 - i x_3 \end{pmatrix},
+\end{equation}
+where $\sigma_1 = \bigl(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\bigr)$, $\sigma_2 = \bigl(\begin{smallmatrix} 0 & -i \\ i & 0 \end{smallmatrix}\bigr)$, and $\sigma_3 = \bigl(\begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix}\bigr)$ are the standard Pauli matrices, and define the anti-Hermitian $\su(2)$ basis generators
+\begin{equation}\label{eq:pauli-A}
+  A_1 := \frac{i\sigma_1}{2} = \begin{pmatrix} 0 & i/2 \\ i/2 & 0 \end{pmatrix}, \qquad
+  A_2 := \frac{i\sigma_2}{2} = \begin{pmatrix} 0 & 1/2 \\ -1/2 & 0 \end{pmatrix}, \qquad
+  A_3 := \frac{i\sigma_3}{2} = \begin{pmatrix} i/2 & 0 \\ 0 & -i/2 \end{pmatrix}.
+\end{equation}
+
+\begin{theorem}[Unitarity, anti-quaternion homomorphism, Pauli brackets, and Fierz laws]\label{thm:su2-fierz}
+Over any field $R$ with $2 \neq 0$ (Lean Thms.~6--12):
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item Writing $r^2 := x_0^2 + x_1^2 + x_2^2 + x_3^2$, we have $U(x)^\dagger U(x) = r^2 I_2$ and $\det U(x) = r^2$. Thus $U(x) \in \SU(2)$ if and only if $x \in S^3 = \{r^2 = 1\}$, establishing the standard diffeomorphism $S^3 \cong \SU(2)$.
+  \item $U(x) U(y) = U(x \star y)$, where the product coordinates $z = x \star y$ obey the anti-quaternion multiplication law (reflecting $(i\sigma_1)(i\sigma_2) = -i\sigma_3$):
+  \begin{align}\label{eq:anti-quat}
+    z_0 &= x_0 y_0 - x_1 y_1 - x_2 y_2 - x_3 y_3, & z_1 &= x_0 y_1 + x_1 y_0 - x_2 y_3 + x_3 y_2, \nonumber\\
+    z_2 &= x_0 y_2 + x_1 y_3 + x_2 y_0 - x_3 y_1, & z_3 &= x_0 y_3 - x_1 y_2 + x_2 y_1 + x_3 y_0,
+  \end{align}
+  with Euler four-square norm multiplicativity $\|x \star y\|^2 = \|x\|^2 \|y\|^2$.
+  \item The generators~\eqref{eq:pauli-A} obey the exact Lie brackets and fundamental Casimir identity:
+  \begin{equation}\label{eq:pauli-brackets}
+    [A_1, A_2] = -A_3, \quad [A_2, A_3] = -A_1, \quad [A_3, A_1] = -A_2, \qquad \sum_{a=1}^3 A_a^2 = -\frac{3}{4} I_2.
+  \end{equation}
+  \item For arbitrary $2 \times 2$ matrices $M, N \in M_2(R[i])$, the $\su(2)$ Fierz splitting, Fierz merging (trace--skein), and single-trace Casimir identities hold identically:
+  \begin{align}
+    \sum_{a=1}^3 \Tr(A_a M)\,\Tr(A_a N) &= -\frac{1}{2}\Tr(MN) + \frac{1}{4}\Tr(M)\Tr(N), \label{eq:fierz-split}\\
+    \sum_{a=1}^3 \Tr(A_a M A_a N) &= -\frac{1}{2}\Tr(M)\Tr(N) + \frac{1}{4}\Tr(MN), \label{eq:fierz-merge}\\
+    \sum_{a=1}^3 \Tr(A_a M A_a) &= -\frac{3}{4}\Tr(M). \label{eq:fierz-single}
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct entrywise expansion verifies (i)--(iii). For (iv), note that the four matrices $\{I_2/\sqrt{2},\, \sigma_1/\sqrt{2},\, \sigma_2/\sqrt{2},\, \sigma_3/\sqrt{2}\}$ form an orthonormal basis of $M_2(\C)$ under the Hilbert--Schmidt pairing $\langle P, Q \rangle = \Tr(P^\dagger Q)$, yielding the completeness tensor $\sum_{a=1}^3 (\sigma_a)_{ij}(\sigma_a)_{kl} = 2\delta_{il}\delta_{jk} - \delta_{ij}\delta_{kl}$. Multiplying by $(i/2)^2 = -1/4$ gives $\sum_{a=1}^3 (A_a)_{ij}(A_a)_{kl} = -\frac{1}{2}\delta_{il}\delta_{jk} + \frac{1}{4}\delta_{ij}\delta_{kl}$. Contracting against $M_{ji} N_{lk}$ yields~\eqref{eq:fierz-split}; contracting against $M_{jk} N_{li}$ yields~\eqref{eq:fierz-merge}; setting $N=I_2$ yields~\eqref{eq:fierz-single}. All seven statements are also verified directly by exact polynomial ring arithmetic in Lean~4.36.0 (Theorems~6--12).
+\end{proof}
+
+\section{One-Parameter Pauli Subgroups, Global Matrix ODE, and the Non-Subgroup Counterexample}\label{sec:subgroups}
+
+Putting $c(t) := \cos(t/2)$ and $s(t) := \sin(t/2)$, the three explicit curves of v1 are
+\begin{equation}\label{eq:pauli-curves}
+  \gamma_X(t) = U(c(t), s(t), 0, 0), \qquad
+  \gamma_Y(t) = U(c(t), 0, s(t), 0), \qquad
+  \gamma_Z(t) = U(c(t), 0, 0, s(t)).
+\end{equation}
+In v1, Theorem~5.1 verified $\gamma_a(t) \in \SU(2)$, $\gamma_a(0)=I_2$, and $\gamma_a'(0) = A_a$ only at $t=0$. We now prove the full subgroup law and global matrix ODE for all $t \in \R$, and explicitly certify why the subgroup law cannot be omitted when applying Theorem~\ref{thm:bochner-zero} to smooth observables.
+
+\begin{theorem}[One-parameter Pauli subgroups and global matrix ODE]\label{thm:subgroups}
+For every $a \in \{1,2,3\}$ (writing $\gamma_1, \gamma_2, \gamma_3 = \gamma_X, \gamma_Y, \gamma_Z$) and all $u, v, t \in \R$ (Lean Thms.~13--16):
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item $\gamma_a(t) \in \SU(2)$ ($\gamma_a(t)^\dagger \gamma_a(t) = I_2$, $\det \gamma_a(t) = 1$) and $\gamma_a(0) = I_2$.
+  \item \emph{Exact one-parameter subgroup law:} $\gamma_a(u + v) = \gamma_a(u)\,\gamma_a(v)$.
+  \item \emph{Exact global matrix ODE:}
+  \begin{equation}\label{eq:global-ode}
+    \gamma_a'(t) = \gamma_a(t)\,A_a = A_a\,\gamma_a(t) \qquad (\forall\, t \in \R),
+  \end{equation}
+  and in particular $\gamma_a'(0) = A_a = i\sigma_a/2$ entrywise across all $12$ matrix entries.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Membership in $\SU(2)$ follows from $c(t)^2 + s(t)^2 = 1$ and Theorem~\ref{thm:su2-fierz}(i). Applying~\eqref{eq:anti-quat} to $(c(u), s(u), 0, 0) \star (c(v), s(v), 0, 0)$ yields $(c(u)c(v)-s(u)s(v),\, s(u)c(v)+c(u)s(v),\, 0,\, 0) = (c(u+v), s(u+v), 0, 0)$, proving $\gamma_X(u+v) = \gamma_X(u)\gamma_X(v)$, and analogously for $\gamma_Y, \gamma_Z$. Differentiating $c'(t) = -\frac{1}{2}s(t)$ and $s'(t) = \frac{1}{2}c(t)$ gives $\gamma_X'(t) = U(-\frac{1}{2}s(t), \frac{1}{2}c(t), 0, 0) = \gamma_X(t) A_1 = A_1 \gamma_X(t)$ identically for all $t \in \R$, and likewise for $a=2,3$. Setting $t=0$ recovers $\gamma_a'(0) = A_a$.
+\end{proof}
+
+\begin{proposition}[Non-subgroup reparametrization counterexample]\label{prop:non-subgroup}
+Let $\phi(t) := t + t^2$ and define the smooth $\SU(2)$-valued curve $\tilde\gamma_X(t) := \gamma_X(\phi(t))$, together with the single-edge right-multiplication flow $\tilde R_t(U) := U m_{e,\tilde\gamma_X(t)}$ on $\SU(2)^E$. Then (Lean Thm.~17):
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item $\tilde\gamma_X(t) \in \SU(2)$, $\tilde\gamma_X(0) = I_2$, $\tilde\gamma_X'(0) = A_1$, and $(\tilde R_t)_* \mu_H^E = \mu_H^E$ for all $t \in \R$.
+  \item For every $t \in \R$, the exact matrix derivative obeys
+  \begin{equation}\label{eq:non-sub-defect}
+    \tilde\gamma_X'(t) = (1 + 2t)\,\tilde\gamma_X(t) A_1, \qquad
+    \tilde\gamma_X'(t) - \tilde\gamma_X(t) A_1 = (2t)\,\tilde\gamma_X(t) A_1.
+  \end{equation}
+  \item Consequently, for the smooth matrix-entry observable $f(U) := (U_e)_{00}$, the autonomous derivative hypothesis~\eqref{eq:ae-deriv} with generator $D(U) = (U_e A_1)_{00} = \frac{i}{2}(U_e)_{01}$ satisfies
+  \[
+    \left.\frac{d}{ds}\right|_{s=t} f(\tilde R_s U) - D(\tilde R_t U) = 2t\,D(\tilde R_t U),
+  \]
+  which is nonzero at every $t \neq 0$ wherever $(U_e \tilde\gamma_X(t))_{01} \neq 0$ (i.e.\ for $\mu_H^E$-a.e.\ $U$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $\phi(0) = 0$ and $\phi'(0) = 1$, $\tilde\gamma_X(0) = I_2$ and $\tilde\gamma_X'(0) = \phi'(0)\gamma_X'(0) = A_1$; Haar invariance of $\tilde R_t$ holds for any group element $\tilde\gamma_X(t) \in \SU(2)$. By the chain rule and~\eqref{eq:global-ode}, $\tilde\gamma_X'(t) = \phi'(t)\gamma_X'(\phi(t)) = (1+2t)\tilde\gamma_X(t) A_1$, giving~\eqref{eq:non-sub-defect}. Evaluating on $f(U) = (U_e)_{00}$ yields $\frac{d}{ds}\big|_{s=t}(U_e \tilde\gamma_X(s))_{00} = (1+2t)(U_e \tilde\gamma_X(t) A_1)_{00} = (1+2t) D(\tilde R_t U)$.
+\end{proof}
+
+Proposition~\ref{prop:non-subgroup} explains precisely why Theorem~\ref{thm:subgroups}(ii)--(iii) is indispensable: although Theorem~\ref{thm:bochner-zero} does not mention a group law in its abstract hypotheses, verifying its autonomous derivative condition~\eqref{eq:ae-deriv} on an open interval $(-\varepsilon,\varepsilon)$ for smooth observables along a group translation $U \mapsto U\gamma(t)$ requires $\gamma'(t) = \gamma(t)\gamma'(0)$ on $(-\varepsilon,\varepsilon)$, which holds precisely for the one-parameter subgroup $\gamma(t) = \exp(t A)$. Figure~\ref{fig:defect-casimir}(a) plots the autonomous multiplier $1$ against the non-subgroup multiplier $1+2t$ and defect $2t$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/fig2_subgroup_defect_and_casimir.pdf}
+  \caption{(a) Comparison of the tangent multiplier along the one-parameter subgroup $\gamma_X(t)$ (constant $1$, satisfying the autonomous flow law~\eqref{eq:ae-deriv} for all $t$) versus the non-subgroup reparametrization $\tilde\gamma_X(t) = \gamma_X(t+t^2)$ (multiplier $1+2t$, autonomous defect $2t$ vanishing only at $t=0$). (b) Exact Casimir eigenvalue magnitudes $|\lambda_n| = n(n+2)/4 = j(j+1)$ for Chebyshev characters $U_n(x_0)$ alongside the explicit monomial first-derivative sup-norm majorant $B_1(n) = n/2$ (Theorem~\ref{thm:c1-discharge}).}
+  \label{fig:defect-casimir}
+\end{figure}
+
+\section{Left- vs.\ Right-Invariant Vector Fields, Casimir Operator, and Universal Chebyshev Spectrum}\label{sec:vf-casimir}
+
+To eliminate the terminology ambiguity noted in v1 review, we state the action-versus-invariance correspondence explicitly:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Right multiplication} $R_{\gamma_a(t)}(U) := U \gamma_a(t)$ commutes with left translations $L_g(U) = gU$, so its infinitesimal generator $(\XL_a f)(U) := \frac{d}{dt}\big|_{t=0} f(U\gamma_a(t))$ is a \textbf{left-invariant} vector field on $\SU(2)$.
+  \item \textbf{Left multiplication} $L_{\gamma_a(t)}(U) := \gamma_a(t) U$ commutes with right translations $R_g(U) = Ug$, so its infinitesimal generator $(\XR_a f)(U) := \frac{d}{dt}\big|_{t=0} f(\gamma_a(t) U)$ is a \textbf{right-invariant} vector field on $\SU(2)$.
+\end{itemize}
+Differentiating~\eqref{eq:anti-quat} along $y = (c(t), s(t), 0, 0)$ (and the $Y, Z$ curves) on the right and on the left yields the exact explicit coordinate formulas on $\R^4 \supset S^3$:
+\begin{align}
+  \XL_1 &= \tfrac{1}{2}(-x_1\partial_0 + x_0\partial_1 - x_3\partial_2 + x_2\partial_3), &
+  \XR_1 &= \tfrac{1}{2}(-x_1\partial_0 + x_0\partial_1 + x_3\partial_2 - x_2\partial_3), \nonumber\\
+  \XL_2 &= \tfrac{1}{2}(-x_2\partial_0 + x_3\partial_1 + x_0\partial_2 - x_1\partial_3), &
+  \XR_2 &= \tfrac{1}{2}(-x_2\partial_0 - x_3\partial_1 + x_0\partial_2 + x_1\partial_3), \label{eq:vf-explicit}\\
+  \XL_3 &= \tfrac{1}{2}(-x_3\partial_0 - x_2\partial_1 + x_1\partial_2 + x_0\partial_3), &
+  \XR_3 &= \tfrac{1}{2}(-x_3\partial_0 + x_2\partial_1 - x_1\partial_2 + x_0\partial_3). \nonumber
+\end{align}
+
+\begin{theorem}[Tangency, exact Lie brackets, commutation of sides, and Casimir equality]\label{thm:vf-casimir}
+For every $f \in C^2(\R^4)$ (and algebraically on arbitrary symmetric 2-jets over any field with $2 \neq 0$, Lean Thms.~18--23):
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item \emph{Tangency to $S^3$:} $\XL_a(r^2) = 0$ and $\XR_a(r^2) = 0$ for all $a \in \{1,2,3\}$.
+  \item \emph{Opposite-sign Lie brackets:}
+  \begin{equation}\label{eq:vf-brackets}
+    [\XL_a, \XL_b] = -\sum_{c=1}^3 \varepsilon_{abc}\,\XL_c, \qquad
+    [\XR_a, \XR_b] = +\sum_{c=1}^3 \varepsilon_{abc}\,\XR_c,
+  \end{equation}
+  so $A_a \mapsto \XL_a$ is a Lie-algebra homomorphism while $A_a \mapsto \XR_a$ is a Lie-algebra anti-homomorphism.
+  \item \emph{Mutual commutation of left- and right-invariant operators:} $[\XL_a, \XR_b] = 0$ for all nine pairs $(a,b) \in \{1,2,3\}^2$.
+  \item \emph{Casimir / Laplace--Beltrami equality:} writing $\Delta_{\R^4} := \sum_{k=0}^3 \partial_k^2$ and $E := \sum_{k=0}^3 x_k \partial_k$,
+  \begin{equation}\label{eq:casimir-eq}
+    \Delta_{\SU(2)} f := \sum_{a=1}^3 (\XL_a)^2 f = \sum_{a=1}^3 (\XR_a)^2 f = \frac{1}{4}\bigl(r^2 \Delta_{\R^4} f - E(E+2) f\bigr).
+  \end{equation}
+  \item \emph{Class-function restriction:} for any $C^2$ class function $g(x_0)$ (note $\Tr(U) = 2x_0$) evaluated on $S^3$ ($r^2=1$),
+  \begin{equation}\label{eq:class-ode}
+    (\Delta_{\SU(2)} g)(x_0) = \frac{1}{4}\Bigl((1 - x_0^2) g''(x_0) - 3 x_0 g'(x_0)\Bigr).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Expanding $\XL_a(x_0^2+x_1^2+x_2^2+x_3^2)$ gives pairwise cancelling terms such as $-x_1 x_0 + x_0 x_1 - x_3 x_2 + x_2 x_3 = 0$, proving (i). For any $C^2$ function, mixed second partials cancel in every commutator $[\sum_i v_i \partial_i, \sum_j w_j \partial_j] = \sum_{i,k} (v_i \partial_i w_k - w_i \partial_i v_k)\partial_k$; direct substitution of the $4 \times 4$ constant coefficient matrices in~\eqref{eq:vf-explicit} establishes~\eqref{eq:vf-brackets} and all nine identities $[\XL_a, \XR_b] = 0$. For (iv), summing the second-order parts gives $\frac{1}{4}\sum_{k=0}^3 (r^2 - x_k^2)\partial_k^2 f - \frac{1}{2}\sum_{j < k} x_j x_k \partial_j\partial_k f$, while the first-order derivative-of-coefficients part equals $-\frac{3}{4} E f$; using $E^2 f = \sum_k x_k^2 \partial_k^2 f + 2\sum_{j<k} x_j x_k \partial_j\partial_k f + Ef$ gives~\eqref{eq:casimir-eq}. Substituting $f(x) = g(x_0)$ and $r^2=1$ produces~\eqref{eq:class-ode}.
+\end{proof}
+
+Recall that the irreducible characters of $\SU(2)$ for spin $j = n/2$ ($n \in \N$, dimension $d_j = n+1$) are given in the coordinate $x_0 = \frac{1}{2}\Tr(U) = \cos\theta$ by the Chebyshev polynomials of the second kind $U_n(x_0)$ defined recursively by
+\[
+  U_0(x) = 1, \qquad U_1(x) = 2x, \qquad U_{n+2}(x) = 2x\,U_{n+1}(x) - U_n(x).
+\]
+
+\begin{theorem}[Universal Chebyshev character Casimir spectrum]\label{thm:cheb-eigen}
+For every integer $n \ge 0$ (spin $j = n/2$) and every $x \in R$ (Lean Thm.~24):
+\begin{equation}\label{eq:cheb-ode}
+  (1 - x^2)\,U_n''(x) - 3 x\,U_n'(x) = -n(n+2)\,U_n(x),
+\end{equation}
+and hence on $S^3 \cong \SU(2)$ every irreducible character $\chi_j(U) = U_{2j}(x_0)$ is an exact eigenfunction of the Casimir Laplacian with eigenvalue
+\begin{equation}\label{eq:cheb-ev}
+  \Delta_{\SU(2)} U_n(x_0) = -\frac{n(n+2)}{4}\,U_n(x_0) = -j(j+1)\,U_n(x_0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We first prove by induction on $n \ge 0$ the coupled first-order Chebyshev identities
+\begin{equation}\label{eq:cheb-fo}
+  x U_{n+1}'(x) - U_n'(x) = (n+1) U_{n+1}(x), \qquad
+  (1 - x^2) U_{n+1}'(x) = -(n+1)x U_{n+1}(x) + (n+2) U_n(x).
+\end{equation}
+At $n=0$, $U_0=1$, $U_1=2x$, $U_0'=0$, $U_1'=2$, so both identities hold immediately. Assuming~\eqref{eq:cheb-fo} for $n=k$, differentiating $U_{k+2} = 2x U_{k+1} - U_k$ gives $U_{k+2}' = 2 U_{k+1} + 2x U_{k+1}' - U_k'$. Substituting the inductive hypotheses into $x U_{k+2}' - U_{k+1}'$ yields
+\begin{align*}
+  x U_{k+2}' - U_{k+1}'
+  &= 2x U_{k+1} + x\bigl((k+1) U_{k+1} + x U_{k+1}'\bigr) - U_{k+1}' \\
+  &= (k+2)(2x U_{k+1} - U_k) = (k+2) U_{k+2},
+\end{align*}
+using $x^2 U_{k+1}' - U_{k+1}' = (k+1)x U_{k+1} - (k+2) U_k$. Using this step,
+\begin{align*}
+  (1 - x^2) U_{k+2}'
+  &= U_{k+2}' - x\bigl((k+2) U_{k+2} + U_{k+1}'\bigr) \\
+  &= 2 U_{k+1} + (x U_{k+1}' - U_k') - (k+2)x U_{k+2} = -(k+2)x U_{k+2} + (k+3) U_{k+1},
+\end{align*}
+closing~\eqref{eq:cheb-fo}. Now prove~\eqref{eq:cheb-ode} by two-step induction on $n$: the base cases $n=0$ ($0=0$) and $n=1$ ($-6x = -3(2x)$) are immediate. For the step $k, k+1 \to k+2$, differentiating $U_{k+2}'$ gives $U_{k+2}'' = 4 U_{k+1}' + 2x U_{k+1}'' - U_k''$, so
+\begin{align*}
+  (1-x^2) U_{k+2}'' - 3x U_{k+2}'
+  &= 2x\bigl[(1-x^2)U_{k+1}'' - 3x U_{k+1}'\bigr] - \bigl[(1-x^2)U_k'' - 3x U_k'\bigr] \\
+  &\quad + 4(1-x^2)U_{k+1}' - 6x U_{k+1} \\
+  &= -2(k+1)(k+3) x U_{k+1} + k(k+2) U_k \\
+  &\quad + 4\bigl[-(k+1)x U_{k+1} + (k+2) U_k\bigr] - 6x U_{k+1} \\
+  &= -(k+2)(k+4)\,(2x U_{k+1} - U_k) = -(k+2)(k+4)\,U_{k+2}.
+\end{align*}
+Dividing by $4$ and combining with~\eqref{eq:class-ode} gives~\eqref{eq:cheb-ev}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact Casimir eigenvalues $\lambda_n = -n(n+2)/4 = -j(j+1)$ of the Chebyshev characters $U_n(x_0)$ (Theorem~\ref{thm:cheb-eigen}), degree-$n$ monomial first-derivative sup-norm majorants $B_1(n)=n/2$ (Theorem~\ref{thm:c1-discharge}), and exact $S^3$ even moments $\IH(x_0^{2m}) = (2m-1)!!/(2^m(m+1)!)$ (Section~\ref{sec:poly-haar}).}
+\label{tab:spectrum-moments}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$n = 2j$ & Spin $j$ & Character $U_n(x_0)$ & Casimir $\lambda_n$ & Majorant $B_1(n)$ & Even moment $\IH(x_0^{2n})$ \\
+\midrule
+$0$ & $0$     & $1$                                & $0$       & $0$     & $1$ \\
+$1$ & $1/2$   & $2x_0$                             & $-3/4$    & $1/2$   & $1/4$ \\
+$2$ & $1$     & $4x_0^2 - 1$                       & $-2$      & $1$     & $1/8$ \\
+$3$ & $3/2$   & $8x_0^3 - 4x_0$                    & $-15/4$   & $3/2$   & $5/64$ \\
+$4$ & $2$     & $16x_0^4 - 12x_0^2 + 1$            & $-6$      & $2$     & $7/128$ \\
+$5$ & $5/2$   & $32x_0^5 - 32x_0^3 + 6x_0$         & $-35/4$   & $5/2$   & $21/512$ \\
+$6$ & $3$     & $64x_0^6 - 80x_0^4 + 24x_0^2 - 1$  & $-12$     & $3$     & $33/1024$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Product Haar Factorization and Automatic \texorpdfstring{$C^1$}{C1}-to-Majorant Discharge on \texorpdfstring{$\mathrm{SU}(2)^E$}{SU(2)E}}\label{sec:product-haar}
+
+Let $E$ be any finite set of oriented edges, and equip the compact Hausdorff topological group $\SU(2)^E$ with its normalized Borel/Radon Haar probability measure $\mu_H^E$. For $e \in E$ and $h \in \SU(2)$, define the single-edge multiplier $m_{e,h} \in \SU(2)^E$ by $m_{e,h}(e) = h$ and $m_{e,h}(j) = I_2$ for $j \neq e$, and the single-edge flows
+\begin{equation}\label{eq:edge-flows}
+  R_{e,a}(t, U) := U\,m_{e,\gamma_a(t)}, \qquad L_{e,a}(t, U) := m_{e,\gamma_a(t)}\,U \qquad (t \in \R,\; a \in \{1,2,3\}).
+\end{equation}
+We write $\XL_{e,a}$ for the left-invariant derivative along $R_{e,a}$ and $\XR_{e,a}$ for the right-invariant derivative along $L_{e,a}$.
+
+\begin{theorem}[Product-group Haar measure equals the finite product measure]\label{thm:product-haar}
+Let $\mu_H$ be the normalized Haar probability measure on $\SU(2)$, and let $\nu_E := \bigotimes_{e \in E} \mu_H$ be the product Borel probability measure on $\SU(2)^E$ (corresponding to \texttt{Measure.pi} on a finite product). Then $\mu_H^E = \nu_E$.
+\end{theorem}
+
+\begin{proof}
+Since $\SU(2)$ is second-countable compact Hausdorff, the Borel $\sigma$-algebra on $\SU(2)^E$ equals the product $\sigma$-algebra $\bigotimes_{e \in E} \mathcal{B}(\SU(2))$, and $\nu_E$ is a regular Borel probability measure on $\SU(2)^E$~\cite{Folland2015}. For any $g = (g_e)_{e \in E} \in \SU(2)^E$ and any continuous $F \in C(\SU(2)^E)$, iterated application of Fubini--Tonelli and left invariance of single-edge Haar measure $\mu_H$ gives
+\begin{align*}
+  \int_{\SU(2)^E} F(g U)\,d\nu_E(U)
+  &= \int_{\SU(2)} \cdots \int_{\SU(2)} F\bigl((g_e U_e)_{e\in E}\bigr)\,\prod_{e\in E} d\mu_H(U_e) \\
+  &= \int_{\SU(2)^E} F(U)\,d\nu_E(U).
+\end{align*}
+Hence $\nu_E$ is a left-invariant Radon probability measure on the compact group $\SU(2)^E$. By uniqueness of normalized Haar measure on a compact Hausdorff group~\cite{Folland2015}, $\nu_E = \mu_H^E$.
+\end{proof}
+
+\begin{theorem}[Automatic $C^1$ smoothness-to-dominated-flow discharge and degree-$d$ majorants]\label{thm:c1-discharge}
+Let $E$ be finite, $e \in E$, and $a \in \{1,2,3\}$.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item \emph{Global autonomous flow law for all $C^1$ observables:} For every $f \in C^1(\SU(2)^E, \C)$, every $U \in \SU(2)^E$, and \emph{every} $t \in \R$,
+  \begin{align}\label{eq:c1-autonomous}
+    \left.\frac{d}{ds}\right|_{s=t} f\bigl(R_{e,a}(s, U)\bigr) &= (\XL_{e,a} f)\bigl(R_{e,a}(t, U)\bigr), \nonumber\\
+    \left.\frac{d}{ds}\right|_{s=t} f\bigl(L_{e,a}(s, U)\bigr) &= (\XR_{e,a} f)\bigl(L_{e,a}(t, U)\bigr).
+  \end{align}
+  \item \emph{Automatic uniform majorants from compactness:} For any $f, g \in C^1(\SU(2)^E, \C)$, the sup-norms $B_f := \|f\|_\infty$, $B_g := \|g\|_\infty$, $B_{Df} := \|\XL_{e,a} f\|_\infty$, and $B_{Dg} := \|\XL_{e,a} g\|_\infty$ are finite, and $(f, g, \XL_{e,a} f, \XL_{e,a} g) \in \mathcal{D}(\mu_H^E, R_{e,a})$ (and likewise for $\XR_{e,a}$ along $L_{e,a}$) for every $\varepsilon > 0$ with $N = \varnothing$.
+  \item \emph{Explicit quantitative degree-$d$ monomial bound (Lean Thm.~31):} For any single-edge coordinate monomial $M(x) = x_0^a x_1^b x_2^c x_3^d$ of total degree $D = a+b+c+d$ evaluated on $S^3$ (where $|x_k| \le 1$), every left- and right-invariant Pauli derivative obeys
+  \begin{equation}\label{eq:deg-d-bound}
+    \bigl|(\XL_k M)(x)\bigr| \le \frac{D}{2}, \qquad \bigl|(\XR_k M)(x)\bigr| \le \frac{D}{2}, \qquad
+    \bigl|(X^{\sigma_1}_{k_1} X^{\sigma_2}_{k_2} M)(x)\bigr| \le \frac{D^2}{4}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), write $s = t + h$. By the one-parameter subgroup law (Theorem~\ref{thm:subgroups}(ii)), $R_{e,a}(t+h, U) = U m_{e,\gamma_a(t+h)} = U m_{e,\gamma_a(t)} m_{e,\gamma_a(h)} = R_{e,a}(h, R_{e,a}(t, U))$, so differentiating at $h=0$ yields $\frac{d}{dh}\big|_{h=0} f(R_{e,a}(h, R_{e,a}(t,U))) = (\XL_{e,a} f)(R_{e,a}(t,U))$ for all $t \in \R$, and analogously for $L_{e,a}$. For (ii), $\SU(2)^E \cong (S^3)^E$ is compact, so continuous functions $f, g, \XL_{e,a} f, \XL_{e,a} g$ attain finite maxima; since $R_{e,a}(t, U) \in \SU(2)^E$, these sup-norms hold uniformly for all $t \in \R$ and $U \in \SU(2)^E$. For (iii), $|x_k| \le 1$ implies $|x_0^{a'} x_1^{b'} x_2^{c'} x_3^{d'}| \le 1$ for every monomial; in~\eqref{eq:vf-explicit}, $X^\sigma_k M$ is a sum of four signed monomials of degree $D$ with coefficients $\pm a/2, \pm b/2, \pm c/2, \pm d/2$, so the triangle inequality gives $|X^\sigma_k M| \le \frac{1}{2}(a+b+c+d) = D/2$ (machine-checked over any ordered field in Lean Thm.~31). Applying the same bound to each of the four degree-$D$ terms gives $|X^{\sigma_1}_{k_1} X^{\sigma_2}_{k_2} M| \le \frac{D}{2} \cdot \frac{D}{2} = D^2/4$.
+\end{proof}
+
+\begin{corollary}[All-four-sides two-generator transfer on $\mathrm{SU}(2)^E$]\label{cor:all-four-sides}
+For any finite edge set $E$, any edges $e_1, e_2 \in E$, any sides $\sigma_1, \sigma_2 \in \{L, R\}$ (covering all four combinations $(L,L)$, $(R,R)$, $(L,R)$, $(R,L)$), any Pauli axes $a_1, a_2 \in \{1,2,3\}$, and any $\rho, f \in C^2(\SU(2)^E, \C)$:
+\begin{equation}\label{eq:all-four-sides}
+  \int_{\SU(2)^E} (X^{\sigma_1}_{e_1, a_1} X^{\sigma_2}_{e_2, a_2} \rho)(U)\,f(U)\,d\mu_H^E(U)
+  = \int_{\SU(2)^E} \rho(U)\,(X^{\sigma_2}_{e_2, a_2} X^{\sigma_1}_{e_1, a_1} f)(U)\,d\mu_H^E(U).
+\end{equation}
+In particular: (a) if $e_1 \neq e_2$ or $\sigma_1 \neq \sigma_2$, the two operators commute ($[X^{\sigma_1}_{e_1,a_1}, X^{\sigma_2}_{e_2,a_2}] = 0$); (b) if $e_1 = e_2 = e$ and $\sigma_1 = \sigma_2 = \sigma$, reversing generator order shifts the integral by the exact commutator defect
+\begin{align*}
+  &\int_{\SU(2)^E} \rho\,[X^\sigma_{e,a_1}, X^\sigma_{e,a_2}] f\,d\mu_H^E \\
+  &\qquad = \mp \sum_{c=1}^3 \varepsilon_{a_1 a_2 c} \int_{\SU(2)^E} \rho\,(X^\sigma_{e,c} f)\,d\mu_H^E
+  \qquad (-\text{ for } \sigma=L,\; +\text{ for } \sigma=R).
+\end{align*}
+\end{corollary}
+
+\begin{proof}
+Immediate from Theorems~\ref{thm:bochner-ibp}, \ref{thm:vf-casimir}(ii)--(iii), \ref{thm:c1-discharge}(i)--(ii), and Proposition~\ref{prop:abstract-algebra}(ii)--(iii).
+\end{proof}
+
+\section{Universal Exact \texorpdfstring{$S^3$}{S3} Polynomial Haar Functional and Algebraic IBP}\label{sec:poly-haar}
+
+A major strength of the $S^3 \cong \SU(2)$ realization is that Haar integration on the entire polynomial algebra $\Q[x_0, x_1, x_2, x_3]$ admits an exact closed-form rational evaluation, enabling completely algebraic, zero-Mathlib machine-checked proofs of Haar integration by parts for \emph{all} polynomials of arbitrary degree.
+
+\begin{proposition}[Exact $S^3$ monomial Haar moment formula]\label{prop:s3-moment}
+Under the diffeomorphism $S^3 \cong \SU(2)$ of~\eqref{eq:su2-param}, normalized Haar measure $\mu_H$ coincides with the normalized $\SO(4)$-invariant surface measure on $S^3 \subset \R^4$. For every $(a,b,c,d) \in \N^4$,
+\begin{equation}\label{eq:s3-moment}
+  \IH(x_0^a x_1^b x_2^c x_3^d) := \int_{S^3} x_0^a x_1^b x_2^c x_3^d\,d\mu_H =
+  \begin{cases}
+    \dfrac{(2p-1)!!\,(2q-1)!!\,(2r-1)!!\,(2s-1)!!}{2^m (m+1)!}, & (a,b,c,d)=2\mathbf{k},\\[8pt]
+    0, & \text{otherwise},
+  \end{cases}
+\end{equation}
+where $\mathbf{k} = (p,q,r,s) \in \N^4$ (when all four exponents are even), $m := p+q+r+s$, and $(-1)!! := 1$.
+\end{proposition}
+
+\begin{proof}
+Left and right translations on $\SU(2)$ act as orthogonal matrices in $\SO(4)$ by Theorem~\ref{thm:su2-fierz}(ii), so normalized surface measure on $S^3$ is bi-invariant and therefore equals $\mu_H$. If any exponent is odd, sign reversal of that coordinate negates the integral, so it vanishes. For $(2p,2q,2r,2s)$, evaluate the Gaussian integral $G := \int_{\R^4} x_0^{2p} x_1^{2q} x_2^{2r} x_3^{2s} e^{-\|x\|^2}\,d^4x$ in two ways. In Cartesian coordinates, using $\int_\R u^{2k} e^{-u^2}\,du = \Gamma(k+\frac{1}{2}) = \frac{(2k-1)!!}{2^k}\sqrt{\pi}$, we obtain
+\[
+  G = \frac{(2p-1)!!(2q-1)!!(2r-1)!!(2s-1)!!}{2^m}\,\pi^2.
+\]
+In polar coordinates on $\R^4$ (surface area $\mathrm{Vol}(S^3) = 2\pi^2$),
+\begin{align*}
+  G &= \mathrm{Vol}(S^3)\,\IH(x_0^{2p}x_1^{2q}x_2^{2r}x_3^{2s}) \int_0^\infty r^{2m+3} e^{-r^2}\,dr \\
+    &= 2\pi^2\,\IH(x_0^{2p}x_1^{2q}x_2^{2r}x_3^{2s})\,\frac{\Gamma(m+2)}{2}
+    = \pi^2 (m+1)!\,\IH(x_0^{2p}x_1^{2q}x_2^{2r}x_3^{2s}).
+\end{align*}
+Equating the two expressions for $G$ and cancelling $\pi^2$ yields~\eqref{eq:s3-moment}.
+\end{proof}
+
+\begin{theorem}[Universal algebraic Haar annihilation and all-sides polynomial IBP]\label{thm:universal-poly-ibp}
+Define $\IH$ purely algebraically on $R[x_0, x_1, x_2, x_3]$ by~\eqref{eq:s3-moment} over any field $R$ of characteristic zero (Lean Thms.~25--30). Then:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item $\IH(1) = 1$, $\IH(x_k^2) = \frac{1}{4}$, $\IH(x_k^4) = \frac{1}{8}$, $\IH(x_0^2 x_1^2) = \frac{1}{24}$, and $\IH(r^2) = 1$.
+  \item \emph{Universal $\SO(4)$ rotation annihilation:} For \emph{all} $(a,b,c,d) \in \N^4$ and every planar rotation generator $R_{ij} = x_i \partial_j - x_j \partial_i$ ($0 \le i < j \le 3$), $\IH\bigl(R_{ij}(x_0^a x_1^b x_2^c x_3^d)\bigr) = 0$.
+  \item \emph{Universal Pauli annihilation:} For \emph{all} $(a,b,c,d) \in \N^4$, all $\sigma \in \{L, R\}$, and all $k \in \{1,2,3\}$, $\IH\bigl(X^\sigma_k(x_0^a x_1^b x_2^c x_3^d)\bigr) = 0$.
+  \item \emph{Universal polynomial IBP and all-sides two-generator transfer:} For \emph{all} polynomials $P, Q \in R[x_0, x_1, x_2, x_3]$ and all $(\sigma_1, k_1), (\sigma_2, k_2) \in \{L, R\} \times \{1,2,3\}$,
+  \begin{align}
+    \IH\bigl((X^{\sigma_1}_{k_1} P) Q\bigr) &= -\IH\bigl(P (X^{\sigma_1}_{k_1} Q)\bigr), \label{eq:poly-ibp}\\
+    \IH\bigl((X^{\sigma_1}_{k_1} X^{\sigma_2}_{k_2} P) Q\bigr) &= \IH\bigl(P (X^{\sigma_2}_{k_2} X^{\sigma_1}_{k_1} Q)\bigr). \label{eq:poly-2gen}
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We give the algebraic proof of (ii) for $R_{01} = x_0 \partial_1 - x_1 \partial_0$ (all five remaining $R_{ij}$ follow by coordinate symmetry of~\eqref{eq:s3-moment}). We must show
+\[
+  b\,\IH(x_0^{a+1} x_1^{b-1} x_2^c x_3^d) - a\,\IH(x_0^{a-1} x_1^{b+1} x_2^c x_3^d) = 0.
+\]
+If $a=0$, the second term vanishes and $a+1=1$ is odd so the first term vanishes; similarly if $b=0$. If $a=a'+1$ and $b=b'+1$, both terms vanish unless $a'=2p$, $b'=2q$, $c=2r$, $d=2s$ are all even. In that case both monomials share the same half-degree $m = p+q+r+s+1$ and denominator $2^m(m+1)!$, while their numerators are identically equal:
+\begin{align*}
+  &(2q+1)\,(2p+1)!!\,(2q-1)!!\,(2r-1)!!\,(2s-1)!! \\
+  &\qquad = (2p+1)\,(2p-1)!!\,(2q+1)!!\,(2r-1)!!\,(2s-1)!!.
+\end{align*}
+Since every $\XL_k$ and $\XR_k$ in~\eqref{eq:vf-explicit} is a linear combination $\frac{1}{2}(R_{0k} \pm R_{ij})$ of two planar rotations, (iii) follows immediately. By the algebraic Leibniz rule for $X^\sigma_k$ on $R[x_0,x_1,x_2,x_3]$ and linearity of $\IH$, (iii) implies~\eqref{eq:poly-ibp} and two applications give~\eqref{eq:poly-2gen}.
+\end{proof}
+
+\section{Concrete Observables, Order-Sensitivity Witness, and Two-Edge Crossing Transfer}\label{sec:witnesses}
+
+We now close the concrete-instantiation gap of v1 with three explicit, zero-float rational witnesses verified both in Lean~4.36.0 (Theorems~32--36) and in SymPy/pytest.
+
+\begin{proposition}[Non-commuting order-sensitivity witness]\label{prop:order-witness}
+On $\SU(2)$, choose the polynomial density $\rho(U) = x_0 x_3$ and observable $f(U) = x_0^2$. Then (Lean Thm.~32):
+\begin{align*}
+  \IH\bigl((\XL_2 \XL_1 \rho) f\bigr) &= \IH\bigl(\rho (\XL_1 \XL_2 f)\bigr) = +\frac{1}{48}, \\
+  \IH\bigl((\XL_1 \XL_2 \rho) f\bigr) &= \IH\bigl(\rho (\XL_2 \XL_1 f)\bigr) = -\frac{1}{48},
+\end{align*}
+and the exact order-reversal gap equals the commutator integral
+\[
+  \IH\bigl((\XL_2 \XL_1 \rho) f\bigr) - \IH\bigl((\XL_1 \XL_2 \rho) f\bigr)
+  = \frac{1}{24}
+  = -\IH\bigl(\rho (\XL_3 f)\bigr) \neq 0.
+\]
+\end{proposition}
+
+\begin{proof}
+Directly from~\eqref{eq:vf-explicit}, $\XL_2(x_0^2) = -x_0 x_2$, so $\XL_1 \XL_2(x_0^2) = \frac{1}{2}(x_1 x_2 + x_0 x_3)$, whose product with $\rho = x_0 x_3$ has $\IH$-expectation $\frac{1}{2}\IH(x_0^2 x_3^2) = \frac{1}{2}\cdot\frac{1}{24} = +\frac{1}{48}$. Similarly $\XL_1(x_0^2) = -x_0 x_1$, $\XL_2 \XL_1(x_0^2) = \frac{1}{2}(x_1 x_2 - x_0 x_3)$, giving $-\frac{1}{48}$. Finally $-\XL_3(x_0^2) = x_0 x_3$, so $-\IH(\rho\,\XL_3 f) = \IH(x_0^2 x_3^2) = \frac{1}{24}$.
+\end{proof}
+
+\begin{proposition}[Peter--Weyl orthogonality and single-plaquette heat-kernel area law]\label{prop:pw-area}
+The Chebyshev characters satisfy exact orthonormality $\IH(U_m(x_0) U_n(x_0)) = \delta_{mn}$ (verified in Lean Thm.~33 for $0 \le m, n \le 4$ and in SymPy for $0 \le m, n \le 6$). Moreover, for the $\SU(2)$ heat kernel $p_t(U) = \sum_{n=0}^\infty (n+1) e^{-t n(n+2)/4} U_n(x_0)$ ($t > 0$), which satisfies $\partial_t p_t = \Delta_{\SU(2)} p_t$ termwise by Theorem~\ref{thm:cheb-eigen} with absolute uniform convergence of all derivatives on $S^3$ for $t > 0$~\cite{Eriksson2026HeatKernel}, Haar integration by parts (Corollary~\ref{cor:all-four-sides}) and $\Delta_{\SU(2)} \Tr(U) = -\frac{3}{4}\Tr(U)$ yield the exact single-plaquette Schwinger--Dyson equation
+\begin{align*}
+  \frac{d}{dt} \int_{\SU(2)} p_t(U)\,\Tr(U)\,d\mu_H(U)
+  &= \int_{\SU(2)} (\Delta_{\SU(2)} p_t)(U)\,\Tr(U)\,d\mu_H(U) \\
+  &= -\frac{3}{4} \int_{\SU(2)} p_t(U)\,\Tr(U)\,d\mu_H(U),
+\end{align*}
+integrating immediately from $\lim_{t \downarrow 0} \int p_t \Tr = \Tr(I_2) = 2$ to the exact area law $\mathbb{E}_t[\Tr(U)] = 2 e^{-3t/4}$.
+\end{proposition}
+
+\begin{theorem}[Two-edge Makeenko--Migdal Fierz closure and concrete crossing transfer on $\mathrm{SU}(2)^2$]\label{thm:two-edge}
+On the two-edge holonomy space $\SU(2)^2$ with coordinates $(U_1, U_2) = (U(x), U(y))$ and factorized Haar measure $\mu_H^{\otimes 2}$ (Theorem~\ref{thm:product-haar}), the fundamental traces satisfy $\Tr(U_1 U_2) = 2(x_0 y_0 - x_1 y_1 - x_2 y_2 - x_3 y_3)$ and $\Tr(U_1)\Tr(U_2) = 4 x_0 y_0$. Then (Lean Thms.~34--36):
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+  \item \emph{Fierz merging at a crossing:}
+  \begin{equation}\label{eq:2e-merge}
+    \sum_{a=1}^3 \XL_{1,a}\XL_{2,a}\Tr(U_1 U_2) = -\frac{1}{2}\Tr(U_1)\Tr(U_2) + \frac{1}{4}\Tr(U_1 U_2).
+  \end{equation}
+  \item \emph{Fierz splitting and mixed left--right Casimir contraction:}
+  \begin{align}
+    \sum_{a=1}^3 \XL_{1,a}\XL_{2,a}\bigl(\Tr(U_1)\Tr(U_2)\bigr) &= -\frac{1}{2}\Tr(U_1 U_2) + \frac{1}{4}\Tr(U_1)\Tr(U_2), \label{eq:2e-split}\\
+    \sum_{a=1}^3 \XL_{1,a}\XR_{2,a}\Tr(U_1 U_2) &= -\frac{3}{4}\Tr(U_1 U_2). \label{eq:2e-lr}
+  \end{align}
+  \item \emph{Concrete two-edge figure-eight crossing transfer witness:} For the polynomial density $\rho(U_1, U_2) := 1 + \frac{1}{2}\Tr(U_1)\Tr(U_2) + \frac{1}{3}\Tr(U_1 U_2)$ and observable $f(U_1, U_2) := \Tr(U_1 U_2)$,
+  \begin{align}\label{eq:2e-witness}
+    \sum_{a=1}^3 \int_{\SU(2)^2} (\XL_{1,a}\XL_{2,a} \rho)\,\Tr(U_1 U_2)\,d\mu_H^{\otimes 2}
+    &= \int_{\SU(2)^2} \rho\,\Bigl(-\frac{1}{2}\Tr(U_1)\Tr(U_2) + \frac{1}{4}\Tr(U_1 U_2)\Bigr)\,d\mu_H^{\otimes 2} \nonumber\\
+    &= -\frac{1}{2}\cdot\frac{2}{3} + \frac{1}{4}\cdot\frac{7}{12} = -\frac{3}{16},
+  \end{align}
+  with each Pauli axis $a \in \{1,2,3\}$ contributing identically $-\frac{1}{16}$ on the left-hand side.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\XL_{1,a}(U_1) = U_1 A_a$, $\XL_{2,a}(U_2) = U_2 A_a$, and $\XR_{2,a}(U_2) = A_a U_2$, cyclicity of trace gives
+\begin{align*}
+  \sum_{a=1}^3 \XL_{1,a}\XL_{2,a}\Tr(U_1 U_2) &= \sum_{a=1}^3 \Tr(U_1 A_a U_2 A_a) = \sum_{a=1}^3 \Tr(A_a U_2 A_a U_1), \\
+  \sum_{a=1}^3 \XL_{1,a}\XL_{2,a}(\Tr(U_1)\Tr(U_2)) &= \sum_{a=1}^3 \Tr(A_a U_1)\Tr(A_a U_2), \\
+  \sum_{a=1}^3 \XL_{1,a}\XR_{2,a}\Tr(U_1 U_2) &= \sum_{a=1}^3 \Tr(U_1 A_a^2 U_2) = -\frac{3}{4}\Tr(U_1 U_2).
+\end{align*}
+Applying~\eqref{eq:fierz-merge}, \eqref{eq:fierz-split}, and~\eqref{eq:pauli-brackets} yields~\eqref{eq:2e-merge}--\eqref{eq:2e-lr}. For (iii), write $\rho = 1 + \frac{8}{3}x_0 y_0 - \frac{2}{3}(x_1 y_1 + x_2 y_2 + x_3 y_3)$. Using $\IH(x_k^2)\IH(y_k^2) = \frac{1}{16}$ gives $\IH^{\otimes 2}(\rho\Tr(U_1)\Tr(U_2)) = \frac{8}{3}\cdot 4 \cdot \frac{1}{16} = \frac{2}{3}$ and $\IH^{\otimes 2}(\rho\Tr(U_1 U_2)) = (\frac{8}{3}\cdot 2 + 3\cdot \frac{2}{3}\cdot 2)\cdot\frac{1}{16} = \frac{7}{12}$, hence $-\frac{1}{2}\cdot\frac{2}{3} + \frac{1}{4}\cdot\frac{7}{12} = -\frac{3}{16}$. By Corollary~\ref{cor:all-four-sides} (and direct evaluation of all three axes in Lean Thm.~36), the density-side transfer sum equals $(-\frac{1}{16}) + (-\frac{1}{16}) + (-\frac{1}{16}) = -\frac{3}{16}$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact zero-float rational certificates verified simultaneously in Lean~4.36.0 (\texttt{SU2HaarIBP.lean}) and SymPy/pytest (\texttt{data/exact\_certificates.json}).}
+\label{tab:witnesses}
+\footnotesize
+\begin{tabular}{@{}p{7.1cm}p{2.3cm}p{4.6cm}@{}}
+\toprule
+\textbf{Certified Quantity} & \textbf{Exact Rational Value} & \textbf{Lean / Pytest Reference} \\
+\midrule
+Non-subgroup multiplier $\phi'(t)=1+2t$ at $t \in \{0, \frac{1}{4}, \frac{1}{2}, 1\}$ & $1,\; \frac{3}{2},\; 2,\; 3$ & Thm.~17 / \texttt{test\_pauli\_subgroups\_*} \\
+Order witness $\IH((\XL_2 \XL_1 \rho) f) = \IH(\rho(\XL_1\XL_2 f))$ & $+1/48$ & Thm.~32 / \texttt{test\_non\_commuting\_*} \\
+Reversed order $\IH((\XL_1 \XL_2 \rho) f) = \IH(\rho(\XL_2\XL_1 f))$ & $-1/48$ & Thm.~32 / \texttt{test\_non\_commuting\_*} \\
+Commutator transfer gap $-\IH(\rho\,\XL_3 f)$ & $+1/24$ & Thm.~32 / \texttt{test\_non\_commuting\_*} \\
+2-edge axis transfer $\IH^{\otimes 2}((\XL_{1,a}\XL_{2,a}\rho)\Tr(U_1 U_2))$ ($a=1,2,3$) & $-1/16$ each & Thm.~36 / \texttt{test\_two\_edge\_*} \\
+2-edge observable integrals $\IH^{\otimes 2}(\rho\Tr U_1\Tr U_2),\; \IH^{\otimes 2}(\rho\Tr(U_1 U_2))$ & $2/3,\; 7/12$ & Thm.~36 / \texttt{test\_two\_edge\_*} \\
+Total 2-edge figure-eight crossing transfer & $-3/16$ & Thm.~36 / \texttt{test\_two\_edge\_*} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:arch-flows} situates this upgraded layer within the broader modular AIRR.SCIENCE 2D $\SU(2)$ Makeenko--Migdal architecture alongside its canonical published companions~\cite{Eriksson2026Weyl,Eriksson2026HeatKernel,Eriksson2026TraceSkein,Eriksson2026ExtGauge,Eriksson2026CompFlow,Eriksson2026WardSingleTrace}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.97\textwidth]{figures/fig1_mm_architecture_and_flows.pdf}
+  \caption{(a) Modular dependency architecture linking the present v2 Haar IBP, Pauli subgroup, Casimir, and Fierz transfer layer to canonical AIRR.SCIENCE companion records while leaving full continuum 2D assembly explicitly external. (b) Action-versus-invariance convention on two crossing edges $U_1, U_2$: right multiplication generates left-invariant $\XL_a$, left multiplication generates right-invariant $\XR_a$, mixed sides commute, and both yield the identical Casimir operator $\Delta_{\SU(2)}$.}
+  \label{fig:arch-flows}
+\end{figure}
+
+\section{Formal Verification Architecture, Reproducibility, and Scope Boundaries}\label{sec:verification}
+
+\paragraph{Standalone zero-Mathlib Lean 4.36.0 architecture.}
+Unlike v1 (which depended on a pinned external Mathlib commit and omitted its source archive from the public release), v2 ships a completely self-contained, zero-Mathlib Lean 4.36.0 formalization in \texttt{lean/SU2HaarIBP.lean} (importing only \texttt{Init.Grind.Ring} and \texttt{Init.Grind.Ordered}) paired with \texttt{lean/AuditAxioms.lean}. Every theorem is compiled with \texttt{-DwarningAsError=true} with zero \texttt{sorry}, zero \texttt{admit}, zero custom axioms, and zero \texttt{native\_decide}. Running the axiom audit confirms that all 36 main theorems depend strictly on subsets of the standard Lean kernel axioms \texttt{[propext, Classical.choice, Quot.sound]} (with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, and zero \texttt{Lean.trustCompiler}).
+
+\paragraph{Exact zero-float Python/SymPy verification.}
+The companion scripts \texttt{src/ast\_zero\_float\_audit.py}, \texttt{src/exact\_verify.py}, and \texttt{tests/test\_su2\_haar\_exact.py} verify every algebraic identity, all 210 coordinate monomials of total degree $\le 6$ across all six vector fields, Peter--Weyl orthogonality through $n=6$, Casimir eigenvalues through $n=10$ (spin $j=5$), degree-$d$ majorants on exact rational $S^3$ points (Pythagorean quadruples), and all witnesses in Tables~\ref{tab:spectrum-moments}--\ref{tab:witnesses}, using strictly \texttt{fractions.Fraction}, \texttt{sympy.Rational}, and \texttt{sympy.Integer} (zero floating-point literals or float libraries).
+
+\paragraph{Exact reproducibility commands (no \texttt{lake update}).}
+From the public MIT archive (\url{https://github.com/lluiseriksson/su2-haar-ibp-pauli-transfer-v2}, release tag \texttt{v1.0.0}, automated via \texttt{.github/workflows/verify.yml}):
+\begin{verbatim}
+cd lean
+lean -DwarningAsError=true -o SU2HaarIBP.olean SU2HaarIBP.lean
+LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean > audit_axioms.log
+cd ..
+python src/ast_zero_float_audit.py
+python src/exact_verify.py
+pytest -W error -v
+\end{verbatim}
+
+\paragraph{Honest scope and limitations.}
+As recorded in Table~\ref{tab:boundary}, the standalone zero-Mathlib Lean library certifies the complete algebraic, Lie-theoretic, subgroup/ODE, Chebyshev-Casimir, universal polynomial $S^3$ Haar IBP, degree-$d$ majorant, and concrete two-edge Fierz crossing layers, whereas the measure-theoretic Bochner dominated convergence theorem (Theorem~\ref{thm:bochner-zero}), Radon uniqueness $\mu_H^E = \bigotimes_{e \in E}\mu_H$ (Theorem~\ref{thm:product-haar}), compactness-to-sup-norm discharge for general $C^1(\SU(2)^E)$ (Theorem~\ref{thm:c1-discharge}(i)--(ii)), and infinite heat-kernel series termwise differentiation (Proposition~\ref{prop:pw-area}) are proved in prose in this manuscript. Moreover, this paper does not claim a full formal proof of the continuum planar or compact-surface 2D Makeenko--Migdal equation; converting alternating four-face area derivatives into mixed edge gradients via extended gauge invariance across arbitrary cellulations belongs to the companion records~\cite{Eriksson2026Weyl,Eriksson2026HeatKernel,Eriksson2026TraceSkein,Eriksson2026ExtGauge,Eriksson2026CompFlow,Eriksson2026WardSingleTrace} and classical literature~\cite{DriverHallKemp2017,DriverGabrielHallKemp2017,Levy2003,ShenSmithZhu2024}.
+
+\section{Conclusion}\label{sec:conclusion}
+
+Version~2 of \texttt{ARR-2026-2FKPJ10YES8A0TWE} closes the finite-edge $\SU(2)$ Haar integration-by-parts and Pauli transfer layer cleanly and transparently. By proving the exact one-parameter subgroup law $\gamma_a(u+v) = \gamma_a(u)\gamma_a(v)$ and global matrix ODE $\gamma_a'(t) = \gamma_a(t) A_a$, exhibiting the non-subgroup $(1+2t)$ defect counterexample, disambiguating left- and right-invariant operators across all four transfer combinations $(L,L), (R,R), (L,R), (R,L)$, establishing $\mu_H^E = \bigotimes_{e\in E}\mu_H$ and automatic $C^1$/degree-$d$ majorant discharge, proving universal polynomial $S^3$ Haar IBP and the universal Chebyshev Casimir spectrum, and certifying concrete non-commuting and two-edge Fierz crossing witnesses in both zero-Mathlib Lean 4.36.0 and zero-float SymPy, every substantive objection raised against v1 is resolved without overstating the remaining continuum Makeenko--Migdal frontier.
+
+\appendix
+\section{Complete 36-Theorem Lean 4.36.0 Inventory}\label{app:lean-inventory}
+
+All 36 public headline theorems reside in namespace \texttt{SU2HaarIBP} (\texttt{lean/SU2HaarIBP.lean}) and are audited by \texttt{lean/AuditAxioms.lean}. Table~\ref{tab:lean-inventory} lists every theorem, its layer, its mathematical content, and its verified axiom status.
+
+\begin{table}[ht]
+\centering
+\caption{Complete 36-theorem inventory in \texttt{lean/SU2HaarIBP.lean} (Lean 4.36.0, \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{native\_decide}). Every audited theorem depends strictly on a subset of \texttt{[propext, Classical.choice, Quot.sound]}.}
+\label{tab:lean-inventory}
+\scriptsize
+\begin{tabular}{@{}cp{6.7cm}p{7.0cm}@{}}
+\toprule
+\# & \textbf{Lean Theorem (\texttt{SU2HaarIBP.*})} & \textbf{Verified Statement} \\
+\midrule
+1  & \texttt{abstract\_ibp\_skew} & $I((Df)g) = -I(f(Dg))$ for any zero-integral derivation $D$ \\
+2  & \texttt{abstract\_two\_gen\_transfer} & $I((D_1 D_2 \rho) f) = I(\rho(D_2 D_1 f))$ without assuming commutation \\
+3  & \texttt{abstract\_commutator\_transfer\_defect} & $I((D_2 D_1 \rho - D_1 D_2 \rho)f) = I(\rho [D_1, D_2] f)$ \\
+4  & \texttt{abstract\_sum\_two\_gen\_transfer} & Three-axis finite-sum transfer $\sum_a I((L_a R_a \rho)f) = \sum_a I(\rho(R_a L_a f))$ \\
+5  & \texttt{abstract\_laplacian\_self\_adjoint\_and\_dirichlet} & Symmetry of $\Delta = \sum_a D_a^2$ and $I((\Delta f)f) = -\sum_a I((D_a f)^2)$ \\
+\midrule
+6  & \texttt{su2\_param\_unitary\_and\_det} & $U(x)^\dagger U(x) = r^2 I_2$ and $\det U(x) = r^2$ \\
+7  & \texttt{su2\_mul\_hom\_and\_norm\_mul} & $U(x) U(y) = U(x \star y)$ and $\|x \star y\|^2 = \|x\|^2 \|y\|^2$ \\
+8  & \texttt{pauli\_lie\_brackets} & $[A_1,A_2]=-A_3$, $[A_2,A_3]=-A_1$, $[A_3,A_1]=-A_2$ \\
+9  & \texttt{pauli\_casimir\_matrix} & $A_1^2 + A_2^2 + A_3^2 = -\frac{3}{4} I_2$ \\
+10 & \texttt{fierz\_splitting\_identity} & $\sum_a \Tr(A_a M)\Tr(A_a N) = -\frac{1}{2}\Tr(MN) + \frac{1}{4}\Tr(M)\Tr(N)$ \\
+11 & \texttt{fierz\_merging\_identity} & $\sum_a \Tr(A_a M A_a N) = -\frac{1}{2}\Tr(M)\Tr(N) + \frac{1}{4}\Tr(MN)$ \\
+12 & \texttt{fierz\_single\_trace\_casimir} & $\sum_a \Tr(A_a M A_a) = -\frac{3}{4}\Tr(M)$ \\
+\midrule
+13 & \texttt{pauli\_curves\_in\_su2\_and\_identity} & $\gamma_a(t)^\dagger \gamma_a(t) = I_2$, $\det\gamma_a(t) = 1$, $\gamma_a(0) = I_2$ ($a=1,2,3$) \\
+14 & \texttt{pauli\_curves\_subgroup\_law} & $\gamma_a(u+v) = \gamma_a(u)\gamma_a(v)$ for all $a \in \{1,2,3\}$ and $u,v$ \\
+15 & \texttt{pauli\_curves\_global\_ode} & $\gamma_a'(t) = \gamma_a(t) A_a = A_a \gamma_a(t)$ for all $t$ \\
+16 & \texttt{pauli\_curves\_tangent\_at\_zero} & $\gamma_a'(0) = A_a = i\sigma_a/2$ across all 12 entries \\
+17 & \texttt{non\_subgroup\_reparam\_defect} & For $\phi(t)=t+t^2$: $\tilde\gamma_X(0)=I_2$, $\tilde\gamma_X'(0)=A_1$, defect $(2t)\tilde\gamma_X(t) A_1$ \\
+\midrule
+18 & \texttt{left\_right\_vf\_tangent\_s3} & $\XL_a(r^2) = 0$ and $\XR_a(r^2) = 0$ for all $a \in \{1,2,3\}$ \\
+19 & \texttt{left\_vf\_lie\_brackets} & $[\XL_1,\XL_2]=-\XL_3$, $[\XL_2,\XL_3]=-\XL_1$, $[\XL_3,\XL_1]=-\XL_2$ \\
+20 & \texttt{right\_vf\_lie\_brackets} & $[\XR_1,\XR_2]=+\XR_3$, $[\XR_2,\XR_3]=+\XR_1$, $[\XR_3,\XR_1]=+\XR_2$ \\
+21 & \texttt{left\_right\_vf\_commute} & $[\XL_a, \XR_b] = 0$ for all 9 pairs $(a,b)$ \\
+22 & \texttt{casimir\_left\_eq\_right\_eq\_spherical} & $\sum_a (\XL_a)^2 = \sum_a (\XR_a)^2 = \frac{1}{4}(r^2\Delta_{\R^4} - E(E+2))$ \\
+23 & \texttt{casimir\_class\_function\_ode} & $\Delta_{\SU(2)} g(x_0)|_{S^3} = \frac{1}{4}((1-x_0^2)g'' - 3 x_0 g')$ \\
+24 & \texttt{chebyshev\_character\_eigenvalue\_all\_n} & $\forall n\in\N$: $(1-x^2)U_n'' - 3x U_n' = -n(n+2) U_n$ and $\Delta U_n = -\frac{n(n+2)}{4} U_n$ \\
+\midrule
+25 & \texttt{haar\_mono\_normalization} & $\IH(1)=1$, $\IH(x_0^2)=\frac{1}{4}$, $\IH(x_0^4)=\frac{1}{8}$, $\IH(x_0^2 x_1^2)=\frac{1}{24}$, $\IH(r^2)=1$ \\
+26 & \texttt{haar\_mono\_rotation\_zero} & $\forall(a,b,c,d)\in\N^4$: $\IH(R_{ij}(x_0^a x_1^b x_2^c x_3^d)) = 0$ for all 6 $R_{ij}$ \\
+27 & \texttt{haar\_mono\_XL\_zero} & $\forall(a,b,c,d)\in\N^4$: $\IH(\XL_k(x_0^a x_1^b x_2^c x_3^d)) = 0$ ($k=1,2,3$) \\
+28 & \texttt{haar\_mono\_XR\_zero} & $\forall(a,b,c,d)\in\N^4$: $\IH(\XR_k(x_0^a x_1^b x_2^c x_3^d)) = 0$ ($k=1,2,3$) \\
+29 & \texttt{haar\_poly\_ibp\_all\_sides} & $\forall P,Q$: $\IH((X^\sigma_k P) Q) = -\IH(P(X^\sigma_k Q))$ for all $\sigma\in\{L,R\}$ \\
+30 & \texttt{haar\_poly\_two\_gen\_transfer\_all\_sides} & $\forall P,Q$: $\IH((X^{\sigma_1}_{k_1} X^{\sigma_2}_{k_2} P)Q) = \IH(P(X^{\sigma_2}_{k_2} X^{\sigma_1}_{k_1} Q))$ \\
+\midrule
+31 & \texttt{monomial\_degree\_d\_majorant} & $\forall a,b,c,d$, $|x_k|\le 1$: $|X^\sigma_k(x_0^a x_1^b x_2^c x_3^d)| \le (a+b+c+d)/2$ \\
+32 & \texttt{order\_sensitivity\_witness\_exact} & $\rho=x_0 x_3, f=x_0^2$: transfers $\pm 1/48$, commutator gap $1/24$ \\
+33 & \texttt{chebyshev\_peter\_weyl\_orthogonality} & $\IH(U_m(x_0) U_n(x_0)) = \delta_{mn}$ for $0 \le m \le n \le 4$ \\
+34 & \texttt{two\_edge\_mixed\_fierz\_merging} & $\sum_a \XL_{1,a}\XL_{2,a}\Tr(U_1 U_2) = -\frac{1}{2}\Tr(U_1)\Tr(U_2) + \frac{1}{4}\Tr(U_1 U_2)$ \\
+35 & \texttt{two\_edge\_mixed\_fierz\_splitting\_and\_LR} & Fierz splitting on $\Tr(U_1)\Tr(U_2)$ and $\sum_a \XL_{1,a}\XR_{2,a}\Tr(U_1 U_2) = -\frac{3}{4}\Tr(U_1 U_2)$ \\
+36 & \texttt{two\_edge\_crossing\_transfer\_witness} & 2-edge figure-eight crossing transfer equals $-3/16$ on both sides \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

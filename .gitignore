@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+*.olean
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+paper_unstamped.pdf
+scripts_gen/
