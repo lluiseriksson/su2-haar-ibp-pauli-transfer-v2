@@ -15,49 +15,53 @@ Rigorous local proofs of the two-dimensional Makeenko–Migdal loop equation red
 differentiation of Wilson-loop expectations to finite-dimensional integration by parts on edge
 holonomy spaces SU(2)E . This version-2 manuscript substantially upgrades and completes
 the analytic and formally verified transfer layer of ARR-2026-2FKPJ10YES8A0TWE. First, we
-prove an almost-everywhere dominated Bochner integration-by-parts theorem for measurepreserving flows on finite measure spaces, distinguishing bilinear pairing skew-symmetry
-from Hermitian adjointness, establishing ordered two-generator Rtransfer without assuming
-commutation,
-and deriving the exact commutator transfer defect (D2 D1 ρ − D1 D2 ρ)f dµ =
+prove analytically an almost-everywhere dominated Bochner integration-by-parts theorem
+for measure-preserving flows on finite measure spaces, distinguishing bilinear pairing skewsymmetry from Hermitian adjointness, establishing ordered two-generator transfer
+R without
+assuming commutation,
+and
+deriving
+the
+exact
+commutator
+transfer
+defect
+(D2 D1 ρ −
 R
-ρ[D1 , D2 ]f dµ. Second, resolving a structural gap identified in v1, we prove both the
-exact one-parameter subgroup law γa (u + v) = γa (u)γa (v) and the global matrix ODE
-γa′ (t) = γa (t)Aa = Aa γa (t) (Aa = iσa /2) for all t ∈ R, and construct an explicit non-subgroup
+D1 D2 ρ)f dµ = ρ[D1 , D2 ]f dµ. Second, resolving a structural gap identified in v1, we prove
+both the exact one-parameter subgroup law γa (u + v) = γa (u)γa (v) and the global matrix
+ODE γa′ (t) = γa (t)Aa = Aa γa (t) (Aa = iσa /2) for all t ∈ R, and construct an explicit
+non-subgroup counterexample γ̃X (t) = γX (t + t2 ) showing that matching γ̃X (0) = I2 and
 ′
-counterexample γ̃X (t) = γX (t + t2 ) showing that matching γ̃X (0) = I2 and γ̃X
-(0) = A1
-fails the autonomous flow derivative law by the exact multiplicative defect (1 + 2t) at every
-t =
-̸ 0. Third, we disambiguate left-invariant generators XaL (from right multiplication
-U 7→ U γa (t), obeying [XaL , XbL ] = −εabc XcL ) from right-invariant generators XaR (from
-left multiplication U 7→ γa (t)U , obeyingP[XaR , XbR ] =P
-+εabc XcR ) and prove [XaL , XbR ] = 0,
-1 2
-L 2
-R 2
-the exact Casimir equality ∆SU(2) =
-a (Xa ) =
-a (Xa ) = 4 (r ∆R4 − E(E + 2)),
-and the universal Chebyshev character eigenvalue law ∆SU(2) Un (x0 ) = − n(n+2)
-Un (x0 )
+γ̃X
+(0) = A1 fails the autonomous flow derivative law by the exact multiplicative defect (1+2t)
+at every t ̸= 0. Third, we disambiguate left-invariant generators XaL (from right multiplication
+U 7→ U γa (t), obeying [XaL , XbL ] = −εabc XcL ) from right-invariant generators XaR (from left
+R
+R
+multiplication U 7→ γa (t)U , obeying
+= +εabc XcR ) and prove [XaL , XbR ] = 0, the
+P [XaL ,2Xb ]P
+exact Casimir equality ∆SU(2) = a (Xa ) = a (XaR )2 = 14 (r2 ∆R4 − E(E + 2)), and the
+universal Chebyshev character eigenvalue law ∆SU(2) Un (x0 ) = − n(n+2)
+Un (x0 ) for every spin
 4
-for every spin j = n/2 ∈ 21 N. Fourth, we prove that N
-normalized product-group Haar
-measure µE
-H coincides with the finite product measure
-e∈E µH , discharge dominatedflow majorants automatically for all C 1 (SU(2)E ) observables (with explicit degree-d bound
+j = n/2 ∈ 21 N. Fourth, we prove analytically that normalizedNbi-invariant Haar measure µE
+H
+on compact SU(2)E coincides with the finite product measure e∈E µH , discharge dominatedflow majorants automatically for all C 1 (SU(2)E ) observables (with explicit degree-d bound
 L
 |Xe,a
 M | ≤ d/2), and construct the exact rational S 3 polynomial Haar functional IH , proving
-universal monomial annihilation for all (a, b, c, d) ∈ N4 , universal polynomial IBP, and allfour-sides (L, L), (R, R), (L, R), (R, L) two-generator transfer. Fifth, combining exact su(2)
-Fierz splitting and merging identities with two-generator transfer yields concrete machinechecked witnesses: a non-commuting order-sensitivity witness (±1/48, commutator gap 1/24),
-Peter–Weyl character orthogonality, and a concrete two-edge figure-eight crossing transfer
-evaluating identically to −3/16. All 36 algebraic and discrete theorems are machine-checked
-in a public standalone zero-Mathlib Lean 4.36.0 library (-DwarningAsError=true, zero
-sorry, zero native_decide) paired with an AST-audited zero-float Python/SymPy suite
-(10/10 pytest -W error). Full continuum 2D Makeenko–Migdal assembly across arbitrary
-cellulations remains outside the scope of this single layer and connects cleanly to canonical
-companion records.
+universal monomial annihilation for all (a, b, c, d) ∈ N4 , universal polynomial IBP, and allfour-sides (L, L), (R, R), (L, R), (R, L) two-generator transfer. Fifth, we give a self-contained
+all-n proof of Peter–Weyl character orthonormality and the single-plaquette heat-kernel
+area law Et [Tr U ] = 2e−3t/4 , and combine exact su(2) Fierz splitting and merging identities
+with two-generator transfer to certify concrete rational witnesses: a non-commuting ordersensitivity witness (±1/48, commutator gap 1/24) and a two-edge figure-eight crossing transfer
+evaluating identically to −3/16. All 36 algebraic, Lie-theoretic, half-angle trig-interface,
+universal polynomial S 3 Haar, and two-edge SU(2)2 Fierz theorems are machine-checked in
+a public standalone zero-Mathlib Lean 4.36.0 library (-DwarningAsError=true, zero sorry,
+zero native_decide; key signatures printed in Appendix A) paired with an AST-audited
+zero-float Python/SymPy suite (10/10 pytest -W error), while general finite-E measuretheoretic Bochner IBP and C 1 compactness discharge remain prose proofs as documented in
+Table 1.
 
 1
 
@@ -142,8 +146,9 @@ SU(2) ∼
 = S 3 parametrization, antiquaternion product, Pauli brackets,
 Fierz split/merge
 One-parameter subgroups γa (u +
-v) = γa (u)γa (v), global ODE γa′ =
-γa Aa , non-subgroup (1 + 2t) defect
+v) = γa (u)γa (v), algebraic ODE
+γa′ = γa Aa , non-subgroup (1 + 2t)
+defect
 XaL , XaR tangency, Lie brackets,
 [XaL , XbR ] = 0, Casimir equality, universal Chebyshev spectrum
 N ∀n ∈ N
@@ -184,8 +189,8 @@ Lean
 Lean
 4.36.0 pauli_curves_*,
 non_subgroup_*
-(Thms.
-13–17) (Sec. 4)
+(Thms. 13–17 via (Sec. 4, App. A)
+HalfAngleTrig)
 & SymPy
 Lean
 4.36.0 left_*,
@@ -312,8 +317,8 @@ A
 Combining Φ′ (0) = 0 with the above display gives (3).
 Definition 2.2 (Bounded dominated flow pair). Given (A, µ) finite and T satisfying (1), a
 quadruple (f, g, Df, Dg) of strongly measurable functions A → C belongs to D(µ, T ) if there
-exist ε > 0, a µ-null set N , and constants Bf , Bg , BDf , BDg ≥ 0 such that for every x ∈ A \ N
-and |t| < ε:
+exist ε > 0, a measurable µ-null set N ⊂ A, and constants Bf , Bg , BDf , BDg ≥ 0 such that for
+every x ∈ A \ N and |t| < ε:
 ∥f (Tt x)∥ ≤ Bf ,
 ∥g(Tt x)∥ ≤ Bg ,
 ∥(Df )(Tt x)∥ ≤ BDf ,
@@ -482,9 +487,9 @@ i/2
 
 Theorem 3.1 (Unitarity, anti-quaternion homomorphism, Pauli brackets, and Fierz laws). Over
 any field R with 2 ̸= 0 (Lean Thms. 6–12):
-(i) Writing r2 := x20 + x21 + x22 + x23 , we have U (x)† U (x) = r2 I2 and det U (x) = r2 . Thus
-U (x) ∈ SU(2) if and only if x ∈ S 3 = {r2 = 1}, establishing the standard diffeomorphism
-S3 ∼
+(i) Writing r2 := x20 + x21 + x22 + x23 , we have U (x)† U (x) = r2 I2 and det U (x) = r2 . In
+particular, when R = R, U (x) ∈ SU(2) if and only if x ∈ S 3 = {r2 = 1}, establishing the
+standard diffeomorphism S 3 ∼
 = SU(2).
 (ii) U (x)U (y) = U (x ⋆ y), where the product coordinates z = x ⋆ y obey the anti-quaternion
 multiplication law (reflecting (iσ1 )(iσ2 ) = −iσ3 ):
@@ -550,21 +555,17 @@ a=1
 (13)
 (14)
 
-Proof.
-expansion
-verifies (i)–(iii). For (iv), note that the four matrices
-√ Direct
-√ entrywise
+Proof. Direct entrywise polynomial expansion over R[i] (using only 2−1 and 4−1 ) verifies all four
+parts over any field R with 2 ̸= 0; this exact ring-level proof is machine-checked in Lean 4.36.0
+(Theorems 6–12). Over√R = R,√
+part (iv)
+the familiar Hilbert–Schmidt interpretation:
+√also admits
 √
-√
-{I2 / 2, σ1 / 2, σ2 / 2, σ3 / 2} form an orthonormal basis of M2 (C) under the Hilbert–Schmidt
+the four matrices {I2 / 2, σ1 / 2, σ2 / 2, σ3 / 2} form an orthonormal basis of M2 (C) under
 P
-pairing ⟨P, Q⟩ = Tr(P † Q), yielding the completeness tensor 3a=1 (σa )ij (σa )kl = 2δil δjk − δij δkl .
-P
-Multiplying by (i/2)2 = −1/4 gives 3a=1 (Aa )ij (Aa )kl = − 21 δil δjk + 14 δij δkl . Contracting against
-Mji Nlk yields (12); contracting against Mjk Nli yields (13); setting N = I2 yields (14). All
-seven statements are also verified directly by exact polynomial ring arithmetic in Lean 4.36.0
-(Theorems 6–12).
+⟨P, Q⟩ = Tr(P † Q), yielding 3a=1 (Aa )ij (Aa )kl = − 12 δil δjk + 14 δij δkl , whose contractions against
+Mji Nlk , Mjk Nli , and N = I2 reproduce (12)–(14).
 
 4
 
@@ -606,7 +607,100 @@ X
 2
 2
 identically for all t ∈ R, and likewise for a = 2, 3. Setting t = 0 recovers γa′ (0) = Aa .
+
 6
+
+Proposition 4.2 (Non-subgroup reparametrization counterexample). Let ϕ(t) := t + t2 and
+define the smooth SU(2)-valued curve γ̃X (t) := γX (ϕ(t)), together with the single-edge rightmultiplication flow R̃t (U ) := U me,γ̃X (t) on SU(2)E . Then (Lean Thm. 17):
+′ (0) = A , and (R̃ ) µE = µE for all t ∈ R.
+(i) γ̃X (t) ∈ SU(2), γ̃X (0) = I2 , γ̃X
+1
+t ∗ H
+H
+
+(ii) For every t ∈ R, the exact matrix derivative obeys
+′
+γ̃X
+(t) = (1 + 2t) γ̃X (t)A1 ,
+
+′
+γ̃X
+(t) − γ̃X (t)A1 = (2t) γ̃X (t)A1 .
+
+(17)
+
+(iii) Consequently, for the smooth matrix-entry observable f (U ) := (Ue )00 , the autonomous
+derivative hypothesis (2) with generator D(U ) = (Ue A1 )00 = 2i (Ue )01 satisfies
+d
+f (R̃s U ) − D(R̃t U ) = 2t D(R̃t U ),
+ds s=t
+which is nonzero at every t ̸= 0 wherever (Ue γ̃X (t))01 ̸= 0 (i.e. for µE
+H -a.e. U ).
+′ (0) = ϕ′ (0)γ ′ (0) = A ; Haar
+Proof. Since ϕ(0) = 0 and ϕ′ (0) = 1, γ̃X (0) = I2 and γ̃X
+1
+X
+invariance of R̃t holds for any group element γ̃X (t) ∈ SU(2). By the chain rule and (16),
+′ (t) = ϕ′ (t)γ ′ (ϕ(t)) = (1 + 2t)γ̃ (t)A , giving (17). Evaluating on f (U ) = (U )
+γ̃X
+1
+e 00 yields
+X
+X
+d
+ds s=t (Ue γ̃X (s))00 = (1 + 2t)(Ue γ̃X (t)A1 )00 = (1 + 2t)D(R̃t U ).
+
+Proposition 4.2 clarifies the exact role of Theorem 4.1(ii)–(iii): verifying the autonomous
+derivative hypothesis (2) of Theorem 2.1 on an open interval (−ε, ε) for smooth observables
+along a translation U 7→ U γ(t) requires γ ′ (t) = γ(t)γ ′ (0) on (−ε, ε), which characterizes the oneparameter
+subgroup γ(t) = exp(tA). (By contrast, a non-autonomous theorem that differentiates
+R
+E using only the derivative at t = 0 plus a uniform derivative bound on
+Φ(t) = f (R̃t U ) dµ
+RH
+(−ε, ε) still yields D dµE
+H = 0, but does not satisfy the autonomous interface (2) used in v1.)
+Note also that in our standalone zero-Mathlib Lean library, Theorems 13–17 are formalized
+algebraically over any field equipped with the HalfAngleTrig structure (explicitly reproduced
+in Appendix A) encoding the half-angle Pythagorean, addition, and derivative laws, while the
+analytic identification c(t) = cos(t/2), s(t) = sin(t/2) over R is classical calculus. Figure 1(a)
+plots the autonomous multiplier 1 against the non-subgroup multiplier 1 + 2t and defect 2t.
+
+5
+
+Left- vs. Right-Invariant Vector Fields, Casimir Operator, and
+Universal Chebyshev Spectrum
+
+To eliminate the terminology ambiguity noted in v1 review, we state the action-versus-invariance
+correspondence explicitly:
+• Right multiplication Rγa (t) (U ) := U γa (t) commutes with left translations Lg (U ) = gU , so
+d
+its infinitesimal generator (XaL f )(U ) := dt
+f (U γa (t)) is a left-invariant vector field on
+t=0
+SU(2).
+• Left multiplication Lγa (t) (U ) := γa (t)U commutes with right translations Rg (U ) = U g, so
+d
+f (γa (t)U ) is a right-invariant vector field on
+its infinitesimal generator (XaR f )(U ) := dt
+t=0
+SU(2).
+Differentiating (10) along y = (c(t), s(t), 0, 0) (and the Y, Z curves) on the right and on the left
+yields the exact explicit coordinate formulas on R4 ⊃ S 3 :
+X1L = 21 (−x1 ∂0 + x0 ∂1 − x3 ∂2 + x2 ∂3 ),
+
+X1R = 12 (−x1 ∂0 + x0 ∂1 + x3 ∂2 − x2 ∂3 ),
+
+X2L = 21 (−x2 ∂0 + x3 ∂1 + x0 ∂2 − x1 ∂3 ),
+
+X2R = 12 (−x2 ∂0 − x3 ∂1 + x0 ∂2 + x1 ∂3 ),
+
+X3L = 21 (−x3 ∂0 − x2 ∂1 + x1 ∂2 + x0 ∂3 ),
+
+X3R = 12 (−x3 ∂0 + x2 ∂1 − x1 ∂2 + x0 ∂3 ).
+7
+
+(18)
 
 (b) SU(2) Casimir Spectrum & Degree-n Majorants
 
@@ -655,9 +749,9 @@ Monomial first-deriv. majorant B1(n) = n/2
 
 0.75
 
-Flow parameter t
-
 1.00
+
+Flow parameter t
 
 1.25
 
@@ -689,90 +783,6 @@ Chebyshev degree n = 2j (spin j)
 Figure 1: (a) Comparison of the tangent multiplier along the one-parameter subgroup γX (t) (constant 1, satisfying the autonomous flow law (2) for all t) versus the non-subgroup reparametrization γ̃X (t) = γX (t + t2 ) (multiplier 1 + 2t, autonomous defect 2t vanishing only at t = 0). (b)
 Exact Casimir eigenvalue magnitudes |λn | = n(n + 2)/4 = j(j + 1) for Chebyshev characters
 Un (x0 ) alongside the explicit monomial first-derivative sup-norm majorant B1 (n) = n/2 (Theorem 6.2).
-Proposition 4.2 (Non-subgroup reparametrization counterexample). Let ϕ(t) := t + t2 and
-define the smooth SU(2)-valued curve γ̃X (t) := γX (ϕ(t)), together with the single-edge rightmultiplication flow R̃t (U ) := U me,γ̃X (t) on SU(2)E . Then (Lean Thm. 17):
-′ (0) = A , and (R̃ ) µE = µE for all t ∈ R.
-(i) γ̃X (t) ∈ SU(2), γ̃X (0) = I2 , γ̃X
-1
-t ∗ H
-H
-
-(ii) For every t ∈ R, the exact matrix derivative obeys
-′
-γ̃X
-(t) = (1 + 2t) γ̃X (t)A1 ,
-
-′
-γ̃X
-(t) − γ̃X (t)A1 = (2t) γ̃X (t)A1 .
-
-(17)
-
-(iii) Consequently, for the smooth matrix-entry observable f (U ) := (Ue )00 , the autonomous
-derivative hypothesis (2) with generator D(U ) = (Ue A1 )00 = 2i (Ue )01 satisfies
-d
-f (R̃s U ) − D(R̃t U ) = 2t D(R̃t U ),
-ds s=t
-which is nonzero at every t ̸= 0 wherever (Ue γ̃X (t))01 ̸= 0 (i.e. for µE
-H -a.e. U ).
-′ (0) = ϕ′ (0)γ ′ (0) = A ; Haar
-Proof. Since ϕ(0) = 0 and ϕ′ (0) = 1, γ̃X (0) = I2 and γ̃X
-1
-X
-invariance of R̃t holds for any group element γ̃X (t) ∈ SU(2). By the chain rule and (16),
-′ (t) = ϕ′ (t)γ ′ (ϕ(t)) = (1 + 2t)γ̃ (t)A , giving (17). Evaluating on f (U ) = (U )
-γ̃X
-1
-e 00 yields
-X
-X
-d
-ds s=t (Ue γ̃X (s))00 = (1 + 2t)(Ue γ̃X (t)A1 )00 = (1 + 2t)D(R̃t U ).
-
-Proposition 4.2 explains precisely why Theorem 4.1(ii)–(iii) is indispensable: although
-Theorem 2.1 does not mention a group law in its abstract hypotheses, verifying its autonomous
-derivative condition (2) on an open interval (−ε, ε) for smooth observables along a group
-translation U 7→ U γ(t) requires γ ′ (t) = γ(t)γ ′ (0) on (−ε, ε), which holds precisely for the
-one-parameter subgroup γ(t) = exp(tA). Figure 1(a) plots the autonomous multiplier 1 against
-the non-subgroup multiplier 1 + 2t and defect 2t.
-
-5
-
-Left- vs. Right-Invariant Vector Fields, Casimir Operator, and
-Universal Chebyshev Spectrum
-
-To eliminate the terminology ambiguity noted in v1 review, we state the action-versus-invariance
-correspondence explicitly:
-7
-
-• Right multiplication Rγa (t) (U ) := U γa (t) commutes with left translations Lg (U ) = gU , so
-d
-f (U γa (t)) is a left-invariant vector field on
-its infinitesimal generator (XaL f )(U ) := dt
-t=0
-SU(2).
-• Left multiplication Lγa (t) (U ) := γa (t)U commutes with right translations Rg (U ) = U g, so
-d
-f (γa (t)U ) is a right-invariant vector field on
-its infinitesimal generator (XaR f )(U ) := dt
-t=0
-SU(2).
-Differentiating (10) along y = (c(t), s(t), 0, 0) (and the Y, Z curves) on the right and on the left
-yields the exact explicit coordinate formulas on R4 ⊃ S 3 :
-X1L = 21 (−x1 ∂0 + x0 ∂1 − x3 ∂2 + x2 ∂3 ),
-
-X1R = 12 (−x1 ∂0 + x0 ∂1 + x3 ∂2 − x2 ∂3 ),
-
-X2L = 21 (−x2 ∂0 + x3 ∂1 + x0 ∂2 − x1 ∂3 ),
-
-X2R = 12 (−x2 ∂0 − x3 ∂1 + x0 ∂2 + x1 ∂3 ),
-
-X3L = 21 (−x3 ∂0 − x2 ∂1 + x1 ∂2 + x0 ∂3 ),
-
-X3R = 12 (−x3 ∂0 + x2 ∂1 − x1 ∂2 + x0 ∂3 ).
-
-(18)
-
 Theorem 5.1 (Tangency, exact Lie brackets, commutation of sides, and Casimir equality). For
 every f ∈ C 2 (R4 ) (and algebraically on arbitrary symmetric 2-jets over any field with 2 ̸= 0,
 Lean Thms. 18–23):
@@ -783,9 +793,9 @@ Lean Thms. 18–23):
 3
 X
 
-[XaR , XbR ] = +
-
 εabc XcL ,
+
+[XaR , XbR ] = +
 
 c=1
 
@@ -836,9 +846,9 @@ r ∆R4 f − E(E + 2)f .
 on S 3 (r2 = 1),
 
 1
+(∆SU(2) g)(x0 ) =
 (1 − x20 )g ′′ (x0 ) − 3x0 g ′ (x0 ) .
 (21)
-(∆SU(2) g)(x0 ) =
 4
 Proof. Expanding XaL (x20 + x21 + x22 + x23 ) gives pairwise cancelling terms such as −x1 x0 +
 x0 x1 − x3 x2 + x2 x3 = 0, proving (i). For any C 2 function, mixed second partials cancel in
@@ -853,7 +863,9 @@ summing the second-order parts gives 14 3k=0 (r2 − x2k )∂k2 f − 21 j<k xj 
 P
 order derivative-of-coefficients part equals − 34 Ef ; using E 2 f = k x2k ∂k2 f + 2 j<k xj xk ∂j ∂k f +
 Ef gives (20). Substituting f (x) = g(x0 ) and r2 = 1 produces (21).
-Recall that the irreducible characters of SU(2) for spin j = n/2 (n ∈ N, dimension dj = n + 1)
+8
+
+Recall that the irreducible characters of SU(2) for spin j = n/2 (n ∈ N, dimension dj = n + 1)
 are given in the coordinate x0 = 12 Tr(U ) = cos θ by the Chebyshev polynomials of the second
 kind Un (x0 ) defined recursively by
 U0 (x) = 1,
@@ -861,7 +873,139 @@ U0 (x) = 1,
 U1 (x) = 2x,
 
 Un+2 (x) = 2x Un+1 (x) − Un (x).
-8
+
+Theorem 5.2 (Universal Chebyshev character Casimir spectrum). For every integer n ≥ 0
+(spin j = n/2) and every x ∈ R (Lean Thm. 24):
+(1 − x2 ) Un′′ (x) − 3x Un′ (x) = −n(n + 2) Un (x),
+
+(22)
+
+∼ SU(2) every irreducible character χj (U ) = U2j (x0 ) is an exact eigenfunction
+and hence on S 3 =
+of the Casimir Laplacian with eigenvalue
+n(n + 2)
+Un (x0 ) = −j(j + 1) Un (x0 ).
+4
+Proof. We first prove by induction on n ≥ 0 the coupled first-order Chebyshev identities
+∆SU(2) Un (x0 ) = −
+
+(23)
+
+′
+xUn+1
+(x) − Un′ (x) = (n + 1)Un+1 (x),
+
+′
+(1 − x2 )Un+1
+(x) = −(n + 1)xUn+1 (x) + (n + 2)Un (x).
+(24)
+′
+′
+At n = 0, U0 = 1, U1 = 2x, U0 = 0, U1 = 2, so both identities hold immediately. Assuming (24)
+′
+′
+for n = k, differentiating Uk+2 = 2xUk+1 − Uk gives Uk+2
+= 2Uk+1 + 2xUk+1
+− Uk′ . Substituting
+′
+′
+the inductive hypotheses into xUk+2 − Uk+1 yields
+′
+′
+′
+′
+xUk+2
+− Uk+1
+= 2xUk+1 + x (k + 1)Uk+1 + xUk+1
+− Uk+1
+
+
+
+= (k + 2)(2xUk+1 − Uk ) = (k + 2)Uk+2 ,
+′
+′
+using x2 Uk+1
+− Uk+1
+= (k + 1)xUk+1 − (k + 2)Uk . Using this step,
+′
+′
+′
+(1 − x2 )Uk+2
+= Uk+2
+− x (k + 2)Uk+2 + Uk+1
+
+
+
+′
+= 2Uk+1 + (xUk+1
+− Uk′ ) − (k + 2)xUk+2 = −(k + 2)xUk+2 + (k + 3)Uk+1 ,
+
+closing (24). Now prove (22) by two-step induction on n: the base cases n = 0 (0 = 0) and
+′
+n = 1 (−6x = −3(2x)) are immediate. For the step k, k + 1 → k + 2, differentiating Uk+2
+gives
+′′
+′
+′′
+′′
+Uk+2 = 4Uk+1 + 2xUk+1 − Uk , so
+′′
+′
+′′
+′
+(1 − x2 )Uk+2
+− 3xUk+2
+= 2x (1 − x2 )Uk+1
+− 3xUk+1
+− (1 − x2 )Uk′′ − 3xUk′
+
+
+
+
+
+
+
+
+
+′
++ 4(1 − x2 )Uk+1
+− 6xUk+1
+
+= −2(k + 1)(k + 3)xUk+1 + k(k + 2)Uk
++ 4 −(k + 1)xUk+1 + (k + 2)Uk − 6xUk+1
+
+
+
+
+= −(k + 2)(k + 4) (2xUk+1 − Uk ) = −(k + 2)(k + 4) Uk+2 .
+Dividing by 4 and combining with (21) gives (23).
+
+6
+
+Product Haar Factorization and Automatic C 1 -to-Majorant
+Discharge on SU(2)E
+
+Let E be any finite set of oriented edges, and equip the compact Hausdorff topological group
+SU(2)E with its normalized Borel/Radon Haar probability measure µE
+H . For e ∈ E and h ∈ SU(2),
+define the single-edge multiplier me,h ∈ SU(2)E by me,h (e) = h and me,h (j) = I2 for j =
+̸ e, and
+the single-edge flows
+Re,a (t, U ) := U me,γa (t) ,
+
+Le,a (t, U ) := me,γa (t) U
+
+(t ∈ R, a ∈ {1, 2, 3}).
+
+(25)
+
+L for the left-invariant derivative along R
+R
+We write Xe,a
+e,a and Xe,a for the right-invariant derivative
+along Le,a .
+
+9
 
 Table 2: Exact Casimir eigenvalues λn = −n(n + 2)/4 = −j(j + 1) of the Chebyshev characters
 Un (x0 ) (Theorem 5.2), degree-n monomial first-derivative sup-norm majorants B1 (n) = n/2
@@ -929,142 +1073,6 @@ Even moment IH (x2n
 21/512
 33/1024
 
-Theorem 5.2 (Universal Chebyshev character Casimir spectrum). For every integer n ≥ 0
-(spin j = n/2) and every x ∈ R (Lean Thm. 24):
-(1 − x2 ) Un′′ (x) − 3x Un′ (x) = −n(n + 2) Un (x),
-
-(22)
-
-∼ SU(2) every irreducible character χj (U ) = U2j (x0 ) is an exact eigenfunction
-and hence on S 3 =
-of the Casimir Laplacian with eigenvalue
-∆SU(2) Un (x0 ) = −
-
-n(n + 2)
-Un (x0 ) = −j(j + 1) Un (x0 ).
-4
-
-(23)
-
-Proof. We first prove by induction on n ≥ 0 the coupled first-order Chebyshev identities
-′
-xUn+1
-(x) − Un′ (x) = (n + 1)Un+1 (x),
-
-′
-(1 − x2 )Un+1
-(x) = −(n + 1)xUn+1 (x) + (n + 2)Un (x).
-(24)
-′
-′
-At n = 0, U0 = 1, U1 = 2x, U0 = 0, U1 = 2, so both identities hold immediately. Assuming (24)
-′
-′
-for n = k, differentiating Uk+2 = 2xUk+1 − Uk gives Uk+2
-= 2Uk+1 + 2xUk+1
-− Uk′ . Substituting
-′
-′
-the inductive hypotheses into xUk+2
-− Uk+1
-yields
-′
-′
-′
-′
-xUk+2
-− Uk+1
-= 2xUk+1 + x (k + 1)Uk+1 + xUk+1
-− Uk+1
-
-
-
-= (k + 2)(2xUk+1 − Uk ) = (k + 2)Uk+2 ,
-′
-′
-using x2 Uk+1
-− Uk+1
-= (k + 1)xUk+1 − (k + 2)Uk . Using this step,
-′
-′
-′
-= Uk+2
-− x (k + 2)Uk+2 + Uk+1
-(1 − x2 )Uk+2
-
-
-
-′
-= 2Uk+1 + (xUk+1
-− Uk′ ) − (k + 2)xUk+2 = −(k + 2)xUk+2 + (k + 3)Uk+1 ,
-
-closing (24). Now prove (22) by two-step induction on n: the base cases n = 0 (0 = 0) and
-′
-n = 1 (−6x = −3(2x)) are immediate. For the step k, k + 1 → k + 2, differentiating Uk+2
-gives
-′′
-′
-′′
-′′
-Uk+2 = 4Uk+1 + 2xUk+1 − Uk , so
-′′
-′
-′′
-′
-= 2x (1 − x2 )Uk+1
-− 3xUk+1
-− (1 − x2 )Uk′′ − 3xUk′
-(1 − x2 )Uk+2
-− 3xUk+2
-
-
-
-
-
-
-
-
-
-′
-+ 4(1 − x2 )Uk+1
-− 6xUk+1
-
-= −2(k + 1)(k + 3)xUk+1 + k(k + 2)Uk
-+ 4 −(k + 1)xUk+1 + (k + 2)Uk − 6xUk+1
-
-
-
-
-= −(k + 2)(k + 4) (2xUk+1 − Uk ) = −(k + 2)(k + 4) Uk+2 .
-Dividing by 4 and combining with (21) gives (23).
-
-9
-
-6
-
-Product Haar Factorization and Automatic C 1 -to-Majorant
-Discharge on SU(2)E
-
-Let E be any finite set of oriented edges, and equip the compact Hausdorff topological group
-SU(2)E with its normalized Borel/Radon Haar probability measure µE
-H . For e ∈ E and h ∈ SU(2),
-define the single-edge multiplier me,h ∈ SU(2)E by me,h (e) = h and me,h (j) = I2 for j =
-̸ e, and
-the single-edge flows
-Re,a (t, U ) := U me,γa (t) ,
-
-Le,a (t, U ) := me,γa (t) U
-
-(t ∈ R, a ∈ {1, 2, 3}).
-
-(25)
-
-L for the left-invariant derivative along R
-R
-We write Xe,a
-e,a and Xe,a for the right-invariant derivative
-along Le,a .
-
 Theorem 6.1 (Product-group Haar measure equals the finite product measure). Let µH be
 N
 the normalized Haar probability measure on SU(2), and let νE := e∈E µH be the product
@@ -1074,40 +1082,71 @@ H = νE .
 Proof. Since SU(2) is second-countable compact Hausdorff, the Borel σ-algebra on SU(2)E
 N
 equals the product σ-algebra e∈E B(SU(2)), and νE is a regular Borel probability measure
-on SU(2)E [10]. For any g = (ge )e∈E ∈ SU(2)E and any continuous F ∈ C(SU(2)E ), iterated
-application of Fubini–Tonelli and left invariance of single-edge Haar measure µH gives
+on SU(2)E [10]. Because SU(2) is compact, µH is unimodular (both left- and right-invariant).
+For any g = (ge )e∈E ∈ SU(2)E and any continuous F ∈ C(SU(2)E ), iterated application of
+Fubini–Tonelli and left (respectively right) invariance of single-edge Haar measure µH gives
+Z
+SU(2)E
+
 Z
 SU(2)E
 
 F (gU ) dνE (U ) =
-=
+F (U g) dνE (U ) =
 
 Z
 
 ···
 
+SU(2)
+
 Z
+
+Z
+SU(2)
+
+···
 
 SU(2)
 
 Z
-SU(2)E
-
 SU(2)
 
 F (ge Ue )e∈E
 
  Y
 
-dµH (Ue )
+dµH (Ue ) =
+
+Z
+
+dµH (Ue ) =
+
+Z
+
+SU(2)E
 
 e∈E
 
+F (Ue ge )e∈E
+
+ Y
+e∈E
+
+SU(2)E
+
+F (U ) dνE (U ),
 F (U ) dνE (U ).
 
-Hence νE is a left-invariant Radon probability measure on the compact group SU(2)E . By
+Hence νE is a bi-invariant Radon probability measure on the compact group SU(2)E . By
 uniqueness of normalized Haar measure on a compact Hausdorff group [10], νE = µE
-H.
+H ; in
+particular, every single-edge flow Re,a (t, ·) and Le,a (t, ·) in (25) preserves µE
+=
+ν
+.
+E
+H
 Theorem 6.2 (Automatic C 1 smoothness-to-dominated-flow discharge and degree-d majorants).
 Let E be finite, e ∈ E, and a ∈ {1, 2, 3}.
 (i) Global autonomous flow law for all C 1 observables: For every f ∈ C 1 (SU(2)E , C), every
@@ -1153,7 +1192,6 @@ D
 2
 
 (XkR M )(x) ≤
-
 10
 
 D
@@ -1239,12 +1277,11 @@ H
 
 3
 X
+c=1
 
 Z
 
 εa1 a2 c
-
-c=1
 
 SU(2)E
 
@@ -1255,7 +1292,12 @@ H
 
 (− for σ = L, + for σ = R).
 
-Proof. Immediate from Theorems 2.3, 5.1(ii)–(iii), 6.2(i)–(ii), and Proposition 2.5(ii)–(iii).
+Proof. For ρ, f ∈ CR2 (SU(2)E , C), we have RXeσ22,a2 ρ ∈ C 1 and f ∈ C 1 , so Theorem 6.2(i)–(ii) and
+Theorem 2.3 give (Xeσ11,a1 Xeσ22,a2 ρ)f = − (Xeσ22,a2Rρ)(Xeσ11,a1 f ). Since ρ ∈ C 1 and Xeσ11,a1 f ∈ C 1 ,
+applying Theorem 2.3 a second time yields + ρ(Xeσ22,a2 Xeσ11,a1 f ), proving (28) directly on
+C 2 (SU(2)E ) (and on C ∞ (SU(2)E ) the operators also instantiate Proposition 2.5 as algebra
+endomorphisms). Parts (a) and (b) then follow from Theorem 5.1(ii)–(iii) and subtraction of (28)
+in the two orders.
 
 7
 
@@ -1286,23 +1328,27 @@ xa0 xb1 xc2 xd3 dµH =
 
 2m (m + 1)!
 
-(a, b, c, d) = 2k,
-
 0,
 
 
 
 
+(a, b, c, d) = 2k,
+
 otherwise,
 (29)
-where k = (p, q, r, s) ∈ N4 (when all four exponents are even), m := p + q + r + s, and (−1)!! := 1.
-Proof. Left and right translations on SU(2) act as orthogonal matrices in SO(4) by Theorem 3.1(ii), so normalized surface measure on S 3 is bi-invariant and therefore equals µH . If
+4
+where k = (p, q, r, s) ∈ N (when all four exponents are even), m := p + q + r + s, and (−1)!! := 1.
+
+11
+
+Proof. Left and right translations on SU(2) act as orthogonal matrices in SO(4) by Theorem 3.1(ii), so normalized surface measure on S 3 is bi-invariant and therefore equals µH . If
 any exponent is odd, sign reversal of that coordinate
 negates the integral, so it vanishes. For
 R
 2q 2r 2s −∥x∥2 4
-(2p, 2q, 2r, 2s), evaluate the Gaussian integral G := R4 x2p
 d x in two ways. In
+(2p, 2q, 2r, 2s), evaluate the Gaussian integral G := R4 x2p
 0 x1 x2 x3 e
 R 2k −u2
 (2k−1)!! √
@@ -1315,16 +1361,12 @@ G=
 (2p − 1)!!(2q − 1)!!(2r − 1)!!(2s − 1)!! 2
 π .
 2m
-11
 
-In polar coordinates on R4 (surface area Vol(S 3 ) = 2π 2 ),
+In polar coordinates on R4 (surface area Vol(S 3 ) = 2π 2 ),
 2q 2r 2s
-G = Vol(S 3 ) IH (x2p
+G = Vol(S ) IH (x2p
 0 x1 x2 x3 )
-
-= 2π
-
-2
+3
 
 Z ∞
 
@@ -1336,11 +1378,10 @@ r2m+3 e−r dr
 
 2q 2r 2s Γ(m + 2)
 2q 2r 2s
-IH (x2p
 = π 2 (m + 1)! IH (x2p
+= 2π 2 IH (x2p
 0 x1 x2 x3 )
 0 x1 x2 x3 ).
-
 2
 
 Equating the two expressions for G and cancelling π 2 yields (29).
@@ -1351,12 +1392,12 @@ Thms. 25–30). Then:
 (i) IH (1) = 1, IH (x2k ) = 41 , IH (x4k ) = 18 , IH (x20 x21 ) = 24
 , and IH (r2 ) = 1.
 
-every planar rotation
 (ii) Universal SO(4) rotation annihilation: For all (a, b, c, d) ∈ N4 and
+every planar rotation
 
 generator Rij = xi ∂j − xj ∂i (0 ≤ i < j ≤ 3), IH Rij (xa0 xb1 xc2 xd3 ) = 0.
-For all (a, b, c, d) ∈ N4 , all σ ∈ {L, R}, and all k ∈ {1, 2, 3},
 (iii) Universal Pauli annihilation:
+For all (a, b, c, d) ∈ N4 , all σ ∈ {L, R}, and all k ∈ {1, 2, 3},
 
 σ
 a
@@ -1382,8 +1423,8 @@ P (Xkσ22 Xkσ11 Q) .
 
 Proof. We give the algebraic proof of (ii) for R01 = x0 ∂1 − x1 ∂0 (all five remaining Rij follow by
 coordinate symmetry of (29)). We must show
-a−1 b+1 c d
 b−1 c d
+a−1 b+1 c d
 b IH (xa+1
 0 x1 x2 x3 ) − a IH (x0 x1 x2 x3 ) = 0.
 
@@ -1397,7 +1438,9 @@ Since every XkL and XkR in (18) is a linear combination 12 (R0k ± Rij ) of two 
 (iii) follows immediately. By the algebraic Leibniz rule for Xkσ on R[x0 , x1 , x2 , x3 ] and linearity
 of IH , (iii) implies (30) and two applications give (31).
 
-8
+12
+
+8
 
 Concrete Observables, Order-Sensitivity Witness, and TwoEdge Crossing Transfer
 
@@ -1419,9 +1462,7 @@ IH (X2L X1L ρ)f = IH ρ(X1L X2L f ) = +
 
 
 
-12
-
-and the exact order-reversal gap equals the commutator integral
+and the exact order-reversal gap equals the commutator integral
 IH (X2L X1L ρ)f − IH (X1L X2L ρ)f =
 
 
@@ -1439,23 +1480,41 @@ with ρ = x0 x3 has IH -expectation 12 IH (x20 x23 ) = 12 · 24
 = + 48
 . Similarly X1L (x20 ) = −x0 x1 ,
 1
-X2L X1L (x20 ) = 12 (x1 x2 − x0 x3 ), giving − 48
-. Finally −X3L (x20 ) = x0 x3 , so −IH (ρ X3L f ) =
 1
+L
+L
 2
+L
 2
-IH (x0 x3 ) = 24 .
-Proposition 8.2 (Peter–Weyl orthogonality and single-plaquette heat-kernel area law). The
-Chebyshev characters satisfy exact orthonormality IH (Um (x0 )Un (x0 )) = δmn (verified in Lean
-Thm. 33 for 0 ≤ m, n ≤ 4 and in SymPy for 0 ≤ m, n ≤ 6). Moreover, for the SU(2) heat
-P
-−tn(n+2)/4 U (x ) (t > 0), which satisfies ∂ p = ∆
-kernel pt (U ) = ∞
-n 0
-t t
-SU(2) pt termwise
-n=0 (n + 1)e
-by Theorem 5.2 with absolute uniform convergence of all derivatives on S 3 for t > 0 [9], Haar
+X2 X1 (x0 ) = 2 (x1 x2 − x0 x3 ), giving − 48 . Finally −X3 (x0 ) = x0 x3 , so −IH (ρ X3L f ) =
+1
+IH (x20 x23 ) = 24
+.
+Proposition 8.2 (All-n Peter–Weyl orthonormality and single-plaquette heat-kernel area law).
+The Chebyshev characters Un (x0 ) (n ∈ N) satisfy exact orthonormality
+IH Um (x0 ) Un (x0 ) = δmn
+
+(∀ m, n ∈ N)
+
+
+
+(32)
+
+(also checked algebraically in Lean Thm. 33 for 0 ≤ m ≤ n ≤ 4 and in SymPy for 0 ≤ m, n ≤ 6).
+Furthermore, for every t > 0, the SU(2) heat-kernel series
+pt (U ) :=
+
+∞
+X
+
+(n + 1) e−t n(n+2)/4 Un (x0 )
+
+(33)
+
+n=0
+
+and all of its termwise t- and S 3 -derivatives converge absolutely and uniformly on [t0 , ∞) × S 3
+for every t0 > 0, satisfying ∂t pt = ∆SU(2) pt classically on (0, ∞) × SU(2). Consequently, Haar
 integration by parts (Corollary 6.3) and ∆SU(2) Tr(U ) = − 34 Tr(U ) yield the exact single-plaquette
 Schwinger–Dyson equation
 d
@@ -1469,8 +1528,9 @@ pt (U ) Tr(U ) dµH (U ) =
 Z
 SU(2)
 
-3
 =−
+
+3
 4
 
 (∆SU(2) pt )(U ) Tr(U ) dµH (U )
@@ -1480,10 +1540,56 @@ SU(2)
 
 pt (U ) Tr(U ) dµH (U ),
 
-integrating immediately from limt↓0 pt Tr = Tr(I2 ) = 2 to the exact area law Et [Tr(U )] =
-2e−3t/4 .
-R
+and termwise evaluation via (32) gives directly Et [Tr(U )] = 2e−3t/4 for all t > 0 (with
+limt↓0 Et [Tr(U )] = 2 = Tr(I2 )).
+Proof. Write x0 = cos θ (θ ∈ [0, π]). Under normalized SO(4)-invariant surface measure
+on S 3 = {(cos θ, sin θ ω) : θ ∈ [0, π], ω ∈ S 2 }, the volume element is sin2 θ dθ dAreaS 2 (ω),
+and since Area(S 2 ) = 4π and Vol(S 3 ) = 2π 2 , the marginal law of θ is π2 sin2 θ dθ (check:
+(2k−1)!!
+2 Rπ
+2k
+2
+π 0 cos θ sin θ dθ = 2k (k+1)! , matching (29)). Since Un (cos θ) = sin((n + 1)θ)/ sin θ (verified
+by induction from U0 = 1, U1 (cos θ) = 2 cos θ = sin(2θ)/ sin θ, and sin((n + 2)θ) + sin(nθ) =
+2 cos θ sin((n + 1)θ)),
+2
+IH (Um Un ) =
+π
 
+Z π
+0
+
+sin((m + 1)θ) sin((n + 1)θ)
+2
+sin2 θ dθ =
+sin θ
+sin θ
+π
+13
+
+Z π
+0
+
+sin((m+1)θ) sin((n+1)θ) dθ = δmn ,
+
+proving (32) for all m, n ∈ N. Next, | sin((n + 1)θ)| ≤ (n + 1) sin θ on [0, π] gives ∥Un ∥∞ ≤
+P
+(r)
+n + 1. Differentiating Un (cos θ) = nj=0 ei(n−2j)θ shows inductively that ∥Un ∥∞ grows at
+most polynomially in n for every fixed derivative order r (indeed, from (24) and Markov’s
+(r)
+inequality ∥Un ∥∞ ≤ n2r (n + 1)), and hence any fixed composition of XaL , XaR applied to Un (x0 )
+is bounded uniformly on S 3 by Ck (n + 1)2k+1 . For any t0 > 0, the Gaussian factor e−t0 n(n+2)/4
+dominates every polynomial in n, so the series (33) and every termwise ∂tj Dα series converge
+absolutely and uniformly on [t0 , ∞) × S 3 by the Weierstrass M -test. By Theorem 5.2, each
+summand solves ∂t [(n + 1)e−tn(n+2)/4 Un ] = ∆SU(2) [(n + 1)e−tn(n+2)/4 Un ], so ∂t pt = ∆SU(2) pt
+holds classically on (0, ∞) × SU(2) and differentiation under the µH -integral is justified by
+uniform convergence on [t0 , ∞) × S 3 . Applying Corollary 6.3 gives the Schwinger–Dyson
+ODE,
+while integrating (33) termwise against Tr(U ) = 2x0 = U1 (x0 ) via (32) directly yields
+R
+−3t/4 = 2e−3t/4 for every t > 0, whose t ↓ 0 limit is 2.
+SU(2) pt (U ) Tr(U ) dµH = (1 + 1)e
 Theorem 8.3 (Two-edge Makeenko–Migdal Fierz closure and concrete crossing transfer on
 SU(2)2 ). On the two-edge holonomy space SU(2)2 with coordinates (U1 , U2 ) = (U (x), U (y))
 and factorized Haar measure µ⊗2
@@ -1504,7 +1610,7 @@ Tr(U1 U2 ) = − Tr(U1 ) Tr(U2 ) + Tr(U1 U2 ).
 4
 a=1
 
-(32)
+(34)
 
 (ii) Fierz splitting and mixed left–right Casimir contraction:
 3
@@ -1533,13 +1639,26 @@ Tr(U1 U2 ) = − Tr(U1 U2 ).
 4
 a=1
 
-(33)
-(34)
+(35)
+(36)
 
-(iii) Concrete two-edge figure-eight crossing transfer witness: For the polynomial density
-ρ(U1 , U2 ) := 1 + 12 Tr(U1 ) Tr(U2 ) + 13 Tr(U1 U2 ) and observable f (U1 , U2 ) := Tr(U1 U2 ),
+(iii) Concrete two-edge figure-eight crossing transfer witness: For the signed polynomial test
+density ρ(U1 , U2 ) := 1 + 12 Tr(U1 ) Tr(U2 ) + 13 Tr(U1 U2 ) (note that shifting ρ 7→ ρ + c by
+any constant c ≥ 3 makes ρ strictly positive on SU(2)2 without altering either side, since
+L (c) = 0 and I ⊗2 (Tr(U ) Tr(U )) = I ⊗2 (Tr(U U )) = 0) and observable f (U , U ) :=
+X1,a
+1
+2
+1 2
+1
+2
+H
+H
+Tr(U1 U2 ),
 3 Z
 X
+2
+a=1 SU(2)
 
 L
 L
@@ -1547,12 +1666,9 @@ L
 X2,a
 ρ) Tr(U1 U2 ) dµ⊗2
 H =
-2
-SU(2)
-a=1
 
- 1
 
+ 1
 1
 ρ − Tr(U1 ) Tr(U2 ) + Tr(U1 U2 ) dµ⊗2
 H
@@ -1564,18 +1680,82 @@ Z
 
 1 2 1 7
 3
-=− ,
 =− · + ·
+=− ,
 2 3 4 12
 16
+
+(37)
 
 1
 with each Pauli axis a ∈ {1, 2, 3} contributing identically − 16
 on the left-hand side.
+L (U ) = U A , X L (U ) = U A , and X R (U ) = A U , cyclicity of trace gives
+Proof. Since X1,a
+1
+1 a
+2
+2 a
+2
+a 2
+2,a
+2,a
+3
+X
 
-13
+L
+L
+X1,a
+X2,a
+Tr(U1 U2 ) =
 
-(35)
+a=1
+3
+X
+
+L
+L
+X1,a
+X2,a
+(Tr(U1 ) Tr(U2 )) =
+
+a=1
+3
+X
+a=1
+
+L
+R
+X1,a
+X2,a
+Tr(U1 U2 ) =
+
+3
+X
+a=1
+3
+X
+
+Tr(U1 Aa U2 Aa ) =
+
+3
+X
+
+Tr(Aa U2 Aa U1 ),
+
+a=1
+
+Tr(Aa U1 ) Tr(Aa U2 ),
+
+a=1
+3
+X
+
+3
+Tr(U1 A2a U2 ) = − Tr(U1 U2 ).
+4
+a=1
+14
 
 Table 3: Exact zero-float rational certificates verified simultaneously in Lean 4.36.0
 (SU2HaarIBP.lean) and SymPy/pytest (data/exact_certificates.json).
@@ -1648,73 +1828,7 @@ Thm. 36 / test_two_edge_*
 /
 /
 
-L (U ) = U A , X L (U ) = U A , and X R (U ) = A U , cyclicity of trace gives
-Proof. Since X1,a
-1
-1 a
-2
-2 a
-2
-a 2
-2,a
-2,a
-3
-X
-
-L
-L
-X1,a
-X2,a
-Tr(U1 U2 ) =
-
-a=1
-3
-X
-
-L
-L
-X1,a
-X2,a
-(Tr(U1 ) Tr(U2 )) =
-
-a=1
-3
-X
-a=1
-
-L
-R
-X2,a
-Tr(U1 U2 ) =
-X1,a
-
-3
-X
-a=1
-3
-X
-
-Tr(U1 Aa U2 Aa ) =
-
-3
-X
-
-Tr(Aa U2 Aa U1 ),
-
-a=1
-
-Tr(Aa U1 ) Tr(Aa U2 ),
-
-a=1
-3
-X
-
-3
-Tr(U1 A2a U2 ) = − Tr(U1 U2 ).
-4
-a=1
-
-Applying (13), (12), and (11) yields (32)–(34). For (iii), write ρ = 1 + 83 x0 y0 − 32 (x1 y1 +
+Applying (13), (12), and (11) yields (34)–(36). For (iii), write ρ = 1 + 83 x0 y0 − 32 (x1 y1 +
 ⊗2
 1
 1
@@ -1723,16 +1837,15 @@ gives IH
 (ρ Tr(U1 ) Tr(U2 )) = 83 · 4 · 16
 = 23 and
 ⊗2
+7
+8
+2
 1
 7
-7
+1 2
+1
 3
-IH
-(ρ Tr(U1 U2 )) = ( 83 · 2 + 3 · 32 · 2) · 16
-= 12
-, hence − 12 · 23 + 14 · 12
-= − 16
-. By Corollary 6.3
+IH (ρ Tr(U1 U2 )) = ( 3 · 2 + 3 · 3 · 2) · 16 = 12 , hence − 2 · 3 + 4 · 12 = − 16 . By Corollary 6.3
 (and direct evaluation of all three axes in Lean Thm. 36), the density-side transfer sum equals
 1
 1
@@ -1762,7 +1875,16 @@ Lean kernel axioms [propext, Classical.choice, Quot.sound] (with zero sorryAx, z
 Lean.ofReduceBool, and zero Lean.trustCompiler).
 Exact zero-float Python/SymPy verification. The companion scripts src/ast_zero_float_audit.py,
 src/exact_verify.py, and tests/test_su2_haar_exact.py verify every algebraic identity,
-14
+all 210 coordinate monomials of total degree ≤ 6 across all six vector fields, Peter–Weyl
+orthogonality through n = 6, Casimir eigenvalues through n = 10 (spin j = 5), degree-d
+majorants on exact rational S 3 points (Pythagorean quadruples), and all witnesses in Tables 2–3,
+using strictly fractions.Fraction, sympy.Rational, and sympy.Integer (zero floating-point
+literals or float libraries).
+Exact reproducibility commands (no lake update). From the public MIT archive (https:
+//github.com/lluiseriksson/su2-haar-ibp-pauli-transfer-v2, release tag v1.0.1,
+automated via .github/workflows/verify.yml):
+
+15
 
 (a) Upgraded Local Makeenko--Migdal Dependency Architecture
 Positive-Area Heat Kernel
@@ -1821,13 +1943,6 @@ full continuum 2D assembly explicitly external. (b) Action-versus-invariance con
 two crossing edges U1 , U2 : right multiplication generates left-invariant XaL , left multiplication
 generates right-invariant XaR , mixed sides commute, and both yield the identical Casimir operator
 ∆SU(2) .
-all 210 coordinate monomials of total degree ≤ 6 across all six vector fields, Peter–Weyl
-orthogonality through n = 6, Casimir eigenvalues through n = 10 (spin j = 5), degree-d
-majorants on exact rational S 3 points (Pythagorean quadruples), and all witnesses in Tables 2–3,
-using strictly fractions.Fraction, sympy.Rational, and sympy.Integer (zero floating-point
-literals or float libraries).
-Exact reproducibility commands (no lake update). From the public MIT archive (https:
-//github.com/lluiseriksson/su2-haar-ibp-pauli-transfer-v2, release tag v1.0.0, automated via .github/workflows/verify.yml):
 cd lean
 lean -DwarningAsError=true -o SU2HaarIBP.olean SU2HaarIBP.lean
 LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean > audit_axioms.log
@@ -1850,9 +1965,7 @@ converting alternating four-face area derivatives into mixed edge gradients via 
 invariance across arbitrary cellulations belongs to the companion records [4, 9, 7, 5, 8, 6] and
 classical literature [3, 2, 11, 13].
 
-15
-
-10
+10
 
 Conclusion
 
@@ -1868,16 +1981,78 @@ H =
 and automatic C /degree-d majorant discharge, proving universal polynomial S Haar IBP
 and the universal Chebyshev Casimir spectrum, and certifying concrete non-commuting and
 two-edge Fierz crossing witnesses in both zero-Mathlib Lean 4.36.0 and zero-float SymPy, every
-substantive objection raised against v1 is resolved without overstating the remaining continuum
+16
+
+substantive objection raised against v1 is resolved without overstating the remaining continuum
 Makeenko–Migdal frontier.
 
 A
 
-Complete 36-Theorem Lean 4.36.0 Inventory
+Complete 36-Theorem Lean 4.36.0 Inventory and Key Signatures
 
-All 36 public headline theorems reside in namespace SU2HaarIBP (lean/SU2HaarIBP.lean) and
-are audited by lean/AuditAxioms.lean. Table 4 lists every theorem, its layer, its mathematical
-content, and its verified axiom status.
+All 36 public headline theorems reside in namespace SU2HaarIBP (lean/SU2HaarIBP.lean, importing only Init.Grind.Ring and Init.Grind.Ordered) and are audited by lean/AuditAxioms.lean.
+To make the zero-Mathlib algebraic encoding fully auditable from the PDF alone (addressing the
+v1 elision critique), we first display the verbatim Lean 4.36.0 definitions of the core interfaces
+(BilinearIBPData, HalfAngleTrig, haarMono) and representative headline theorem signatures,
+followed by the complete 36-theorem inventory in Table 4.
+structure HalfAngleTrig (R : Type) [Field R] where
+c : R -> R
+s : R -> R
+c_zero : c 0 = 1
+s_zero : s 0 = 0
+pythag : forall t, c t * c t + s t * s t = 1
+c_add : forall u v, c (u + v) = c u * c v - s u * s v
+s_add : forall u v, s (u + v) = s u * c v + c u * s v
+def gammaX (T : HalfAngleTrig R) (t : R) : Mat2 R :=
+su2Mat (T.c t) (T.s t) 0 0
+def dGammaX (T : HalfAngleTrig R) (t : R) : Mat2 R :=
+su2Mat (-(2 : R)^(-1) * T.s t) ((2 : R)^(-1) * T.c t) 0 0
+theorem pauli_curves_subgroup_law {R : Type} [Field R]
+(T : HalfAngleTrig R) (u v : R) :
+gammaX T (u + v) = Mat2.mul (gammaX T u) (gammaX T v) /\
+gammaY T (u + v) = Mat2.mul (gammaY T u) (gammaY T v) /\
+gammaZ T (u + v) = Mat2.mul (gammaZ T u) (gammaZ T v)
+theorem pauli_curves_global_ode {R : Type} [Field R]
+(T : HalfAngleTrig R) (t : R) :
+(dGammaX T t = Mat2.mul (gammaX T t) pauliA1 /\
+dGammaX T t = Mat2.mul pauliA1 (gammaX T t)) /\
+(dGammaY T t = Mat2.mul (gammaY T t) pauliA2 /\
+dGammaY T t = Mat2.mul pauliA2 (gammaY T t)) /\
+(dGammaZ T t = Mat2.mul (gammaZ T t) pauliA3 /\
+dGammaZ T t = Mat2.mul pauliA3 (gammaZ T t))
+theorem non_subgroup_reparam_defect {R : Type} [Field R]
+(T : HalfAngleTrig R) (t : R) :
+let phi := fun s => s + s * s
+let dphi := fun s => 1 + 2 * s
+let tildeG := fun s => gammaX T (phi s)
+let dTildeG := fun s => Mat2.smul (dphi s) (dGammaX T (phi s))
+tildeG 0 = Mat2.id /\ dTildeG 0 = pauliA1 /\
+dTildeG t = Mat2.smul (1 + 2 * t) (Mat2.mul (tildeG t) pauliA1) /\
+Mat2.sub (dTildeG t) (Mat2.mul (tildeG t) pauliA1) =
+Mat2.smul (2 * t) (Mat2.mul (tildeG t) pauliA1)
+theorem chebyshev_character_eigenvalue_all_n {R : Type} [Field R] (x : R) :
+forall n : Nat,
+let (u, du, ddu) := chebJet x n
+(1 - x * x) * ddu - 3 * x * du = -natR (n * (n + 2)) * u /\
+
+17
+
+(4 : R)^(-1) * ((1 - x * x) * ddu - 3 * x * du) =
+-natR (n * (n + 2)) * (4 : R)^(-1) * u
+theorem haar_poly_two_gen_transfer_all_sides {R : Type} [Field R]
+(s1 s2 : Side) (a1 a2 : Axis) (P Q : Poly4 R) :
+haarPoly (polyMul (derivPoly s1 a1 (derivPoly s2 a2 P)) Q) =
+haarPoly (polyMul P (derivPoly s2 a2 (derivPoly s1 a1 Q)))
+theorem monomial_degree_d_majorant {R : Type} [Field R] [LE R] [LT R]
+[Std.IsLinearOrder R] [Std.LawfulOrderLT R] [OrderedRing R]
+(s : Side) (ax : Axis) (a b c d : Nat) (x0 x1 x2 x3 : R)
+(h0 : -1 <= x0 /\ x0 <= 1) (h1 : -1 <= x1 /\ x1 <= 1)
+(h2 : -1 <= x2 /\ x2 <= 1) (h3 : -1 <= x3 /\ x3 <= 1) :
+let val := evalPoly x0 x1 x2 x3 (derivTerm s ax (1, a, b, c, d));
+let B := natR (a + b + c + d) * (2 : R)^(-1);
+-B <= val /\ val <= B
+
+Table 4 lists every theorem across all six layers and its verified axiom status.
 
 References
 [1] Bruce K. Driver. A functional integral approach to the Makeenko–Migdal equations, 2019.
@@ -1894,33 +2069,23 @@ AIRR.SCIENCE Record ARR-2026-1DNF7Z9F579X8SQA, https://airr.science/papers/
 ARR-2026-1DNF7Z9F579X8SQA/.
 [5] Lluis Eriksson. Machine-checked extended gauge invariance at an SU(2) crossing: Four-edge
 Wilson holonomy, Haar-preserving quotient coordinates, and reduction to the Ward chart,
-2026. AIRR.SCIENCE Record ARR-2026-0JTZHGRV1C8G98TM, https://airr.science/
-papers/ARR-2026-0JTZHGRV1C8G98TM/.
-[6] Lluis Eriksson.
-Machine-checked finite-edge SU(2) crossing Ward identity:
-Pauli generator transfer and single-trace closure, 2026.
-AIRR.SCIENCE
-Record
-ARR-2026-3B7MWNSJS18TYAA4,
-https://airr.science/papers/
-ARR-2026-3B7MWNSJS18TYAA4/.
+2026. AIRR.SCIENCE Record ARR-2026-0JTZHGRV1C8G98TM, https://airr.science/p
+apers/ARR-2026-0JTZHGRV1C8G98TM/.
+[6] Lluis Eriksson. Machine-checked finite-edge SU(2) crossing Ward identity: Pauli
+generator transfer and single-trace closure, 2026.
+AIRR.SCIENCE Record
+ARR-2026-3B7MWNSJS18TYAA4, https://airr.science/papers/ARR-2026-3B7MWNS
+JS18TYAA4/.
 [7] Lluis Eriksson. Machine-checked finite-SU(2) trace–skein closure for Makeenko–Migdal
-crossing terms, 2026. AIRR.SCIENCE Record ARR-2026-7C7E7PRA1Y8MNAWK, https://
-airr.science/papers/ARR-2026-7C7E7PRA1Y8MNAWK/.
-[8] Lluis Eriksson.
-Machine-checked Haar and differential descent at an SU(2)
-crossing: A four-edge compensated-flow Ward identity, 2026.
-AIRR.SCIENCE
+crossing terms, 2026. AIRR.SCIENCE Record ARR-2026-7C7E7PRA1Y8MNAWK, https:
+//airr.science/papers/ARR-2026-7C7E7PRA1Y8MNAWK/.
+[8] Lluis Eriksson. Machine-checked Haar and differential descent at an SU(2) crossing: A four-edge compensated-flow Ward identity, 2026. AIRR.SCIENCE Record
+ARR-2026-5V5K6T6DQT9J8SY6, https://airr.science/papers/ARR-2026-5V5K6T6
+DQT9J8SY6/.
 
-16
+18
 
-Record
-ARR-2026-5V5K6T6DQT9J8SY6,
-ARR-2026-5V5K6T6DQT9J8SY6/.
-
-https://airr.science/papers/
-
-[9] Lluis Eriksson. Machine-checked positive-area evolution of the infinite SU(2) class heat kernel
+[9] Lluis Eriksson. Machine-checked positive-area evolution of the infinite SU(2) class heat kernel
 and Migdal face amplitudes, 2026. AIRR.SCIENCE Record ARR-2026-4H8JZ663XA9XCBMN,
 https://airr.science/papers/ARR-2026-4H8JZ663XA9XCBMN/.
 [10] Gerald B. Folland. A Course in Abstract Harmonic Analysis. CRC Press, 2nd edition, 2015.
@@ -1931,7 +2096,7 @@ QCD. Physics Letters B, 88(1–2):135–137, 1979.
 [13] Hao Shen, Scott A. Smith, and Rongchan Zhu. Makeenko–Migdal equations for 2D Yang–
 Mills: From lattice to continuum, 2024. arXiv:2412.15422.
 
-17
+19
 
 Table 4:
 Complete 36-theorem inventory in lean/SU2HaarIBP.lean (Lean 4.36.0,
@@ -2196,6 +2361,6 @@ a 1,a 2,a
 2-edge figure-eight crossing transfer equals −3/16 on
 both sides
 
-18
+20
 
 
